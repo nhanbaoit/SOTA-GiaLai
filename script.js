@@ -1,17 +1,64 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Menu Toggle
+  // 1. Mobile Off-Canvas Drawer + Drill-Down Submenu
   const menuToggle = document.getElementById('menu-toggle');
   const mainNav = document.getElementById('main-nav');
+  const navBackdrop = document.getElementById('nav-backdrop');
+  const drawerClose = document.getElementById('drawer-close');
+  const drawerBack = document.getElementById('drawer-back');
+  const drawerBackLabel = document.getElementById('drawer-back-label');
+  const siteHeader = document.querySelector('.site-header');
+
+  function resetDrilldown() {
+    if (!mainNav) return;
+    mainNav.classList.remove('is-drilldown');
+    mainNav.querySelectorAll('.nav-item.is-subopen').forEach((item) => {
+      item.classList.remove('is-subopen');
+      const link = item.querySelector('.nav-link');
+      if (link) link.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function closeDrawer() {
+    if (!mainNav) return;
+    mainNav.classList.remove('is-open');
+    if (navBackdrop) navBackdrop.classList.remove('is-open');
+    if (siteHeader) siteHeader.classList.remove('has-drawer-open');
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    resetDrilldown();
+  }
+
   if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
       const open = mainNav.classList.toggle('is-open');
+      if (navBackdrop) navBackdrop.classList.toggle('is-open', open);
+      if (siteHeader) siteHeader.classList.toggle('has-drawer-open', open);
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (!open) resetDrilldown();
     });
-    mainNav.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      })
+
+    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    if (navBackdrop) navBackdrop.addEventListener('click', closeDrawer);
+    if (drawerBack) drawerBack.addEventListener('click', resetDrilldown);
+
+    mainNav.querySelectorAll('.nav-item.has-dropdown > .nav-link').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        if (window.innerWidth <= 960) {
+          e.preventDefault();
+          resetDrilldown();
+          const parent = trigger.parentElement;
+          parent.classList.add('is-subopen');
+          mainNav.classList.add('is-drilldown');
+          if (drawerBackLabel) drawerBackLabel.textContent = trigger.textContent.trim();
+          trigger.setAttribute('aria-expanded', 'true');
+          mainNav.scrollTop = 0;
+        }
+      });
+    });
+
+    mainNav.querySelectorAll('.nav-dropdown a, .nav-item:not(.has-dropdown) > .nav-link').forEach((a) =>
+      a.addEventListener('click', closeDrawer)
     );
   }
 
@@ -112,49 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 4. Sticky Split Bảng giá Tên miền (tự đổi Quốc tế <-> Việt Nam khi lướt)
-  const kickerEl = document.getElementById('domain-kicker');
-  const titleEl = document.getElementById('domain-title');
-  const descEl = document.getElementById('domain-desc');
-  const indDots = document.querySelectorAll('.sticky-indicators .ind-dot');
-  const domainGroups = document.querySelectorAll('[data-domain-group]');
-
-  const domainCopy = {
-    intl: {
-      kicker: '01 / TÊN MIỀN QUỐC TẾ',
-      title: 'Tên miền Quốc tế phổ biến',
-      desc: 'Phù hợp doanh nghiệp mở rộng thị trường, đăng ký nhanh trong 5 phút và bảo mật chủ thể.'
-    },
-    vn: {
-      kicker: '02 / TÊN MIỀN VIỆT NAM',
-      title: 'Tên miền Việt Nam chính chủ',
-      desc: 'Tăng uy tín pháp lý tại Việt Nam, ưu tiên thứ hạng Google.vn và được VNNIC bảo hộ.'
-    }
-  };
-
-  if (domainGroups.length && kickerEl) {
-    const intlGroup = document.querySelector('[data-domain-group="intl"]');
-    const vnGroup = document.querySelector('[data-domain-group="vn"]');
-    const indicatorsWrap = document.getElementById('domain-indicators');
-
-    const setDomainActive = (key) => {
-      if (!intlGroup || !vnGroup) return;
-      intlGroup.classList.toggle('is-active', key === 'intl');
-      vnGroup.classList.toggle('is-active', key === 'vn');
-      if (indicatorsWrap) indicatorsWrap.classList.toggle('is-vn', key === 'vn');
-      const info = domainCopy[key];
-      if (!info) return;
-      kickerEl.textContent = info.kicker;
-      titleEl.textContent = info.title;
-      descEl.textContent = info.desc;
-      indDots.forEach((d) => d.classList.toggle('is-active', d.dataset.target === key));
-    };
-
-    indDots.forEach((dot) => {
-      dot.addEventListener('click', () => setDomainActive(dot.dataset.target));
-    });
-
-    setDomainActive('intl');
-  }
+  // 4. (Đã chuyển sang hiển thị song song cả Tên miền Quốc tế & Việt Nam)
 
   // 5. Lọc dự án theo ngành + kéo ngang thanh filter
   const filterBar = document.querySelector('.filter-bar--sota');
@@ -216,24 +221,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6A. Toggle xem thông số kỹ thuật Hosting
-  const toggleSpecsBtn = document.getElementById('toggle-hosting-specs');
-  const specsDrawer = document.getElementById('hosting-specs-drawer');
-  if (toggleSpecsBtn && specsDrawer) {
-    toggleSpecsBtn.addEventListener('click', () => {
-      const isHidden = specsDrawer.hasAttribute('hidden');
-      if (isHidden) {
-        specsDrawer.removeAttribute('hidden');
-        toggleSpecsBtn.setAttribute('aria-expanded', 'true');
-        toggleSpecsBtn.innerHTML = 'Thu gọn thông số kỹ thuật <span aria-hidden="true">↑</span>';
-      } else {
-        specsDrawer.setAttribute('hidden', '');
-        toggleSpecsBtn.setAttribute('aria-expanded', 'false');
-        toggleSpecsBtn.innerHTML = 'Xem tất cả thông số kỹ thuật <span aria-hidden="true">↗</span>';
-      }
-    });
-  }
-
   // 6B. Dịch vụ Nổi bật Carousel
   const svcTrack = document.getElementById('svc-track');
   const svcDots = document.querySelectorAll('#svc-dots .svc-dot');
@@ -254,12 +241,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Quy trình 6 bước dạng Hover Morph Panels (Hostinger style)
   const morphSteps = Array.from(document.querySelectorAll('#process-morph .morph-step'));
   if (morphSteps.length) {
+    let hoverTimer = null;
     const activateStep = (target) => {
       morphSteps.forEach((step) => step.classList.toggle('is-active', step === target));
     };
     morphSteps.forEach((step) => {
-      step.addEventListener('mouseenter', () => activateStep(step));
-      step.addEventListener('click', () => activateStep(step));
+      step.addEventListener('mouseenter', () => {
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => activateStep(step), 90);
+      });
+      step.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimer);
+      });
+      step.addEventListener('click', () => {
+        clearTimeout(hoverTimer);
+        activateStep(step);
+      });
       step.addEventListener('focus', () => activateStep(step));
     });
   }
@@ -431,5 +428,66 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateFloatingNav, { passive: true });
     window.addEventListener('resize', updateFloatingNav);
     updateFloatingNav();
+  }
+
+  // Back to Top Button
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 420);
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Scroll Reveal (crisp fade-up with stagger)
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealGroups = [
+    '.section-center',
+    '.svc-left',
+    '.stats-banner-head',
+    '.logos-head',
+    '.domain-block',
+    '.project-card',
+    '.pricing-card',
+    '.svc-card',
+    '.process-morph-grid',
+    '.stat-col',
+    '.team-photo-card',
+    '.cta-box',
+  ];
+  const revealTargets = Array.from(document.querySelectorAll(revealGroups.join(',')));
+
+  if (revealTargets.length) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      // Stagger sibling items inside grids/rows for crisp sequential entrance
+      const parentCounters = new WeakMap();
+      revealTargets.forEach((el) => {
+        const parent = el.parentElement;
+        const idx = parent ? (parentCounters.get(parent) || 0) : 0;
+        if (parent) parentCounters.set(parent, idx + 1);
+        const delayMs = Math.min(idx * 70, 280);
+        el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+        el.classList.add('reveal-up');
+      });
+
+      const revealObs = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      );
+
+      revealTargets.forEach((el) => revealObs.observe(el));
+    }
   }
 });
