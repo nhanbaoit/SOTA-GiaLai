@@ -304,7 +304,34 @@ document.addEventListener('DOMContentLoaded', () => {
     statsObs.observe(statsBanner);
   }
 
-  // 9. Form liên hệ Demo
+  // 9. Modal & Form liên hệ Demo
+  const contactModal = document.getElementById('contact-modal');
+  const openContactBtn = document.getElementById('open-contact-modal');
+  const closeContactBtn = document.getElementById('close-contact-modal');
+  const contactBackdrop = document.getElementById('contact-modal-backdrop');
+  const fullNameInput = document.getElementById('fullName');
+
+  const openModal = () => {
+    if (!contactModal) return;
+    contactModal.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => fullNameInput?.focus(), 60);
+  };
+  const closeModal = () => {
+    if (!contactModal) return;
+    contactModal.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  };
+
+  if (openContactBtn) openContactBtn.addEventListener('click', openModal);
+  if (closeContactBtn) closeContactBtn.addEventListener('click', closeModal);
+  if (contactBackdrop) contactBackdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && contactModal && !contactModal.hasAttribute('hidden')) {
+      closeModal();
+    }
+  });
+
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   if (contactForm && formStatus) {

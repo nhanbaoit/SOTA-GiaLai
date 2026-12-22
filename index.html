@@ -79,7 +79,7 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=27" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
@@ -167,10 +167,7 @@
 
           <!-- Khối Giới thiệu & Nút hành động ở trung tâm -->
           <div class="hostinger-center-copy">
-            <h1>
-              Thương hiệu của bạn,<br />
-              trực tuyến &amp; chuyên nghiệp.
-            </h1>
+            <h1>Thương hiệu của bạn, trực tuyến &amp; chuyên nghiệp.</h1>
             <p class="hostinger-sub">
               Sota Group Gia Lai đồng bộ từ Thiết kế Website chuẩn SEO, Tên miền chính chủ đến Hosting NVMe tốc độ cao — hỗ trợ kỹ thuật trực tiếp tại Pleiku.
             </p>
@@ -178,9 +175,6 @@
               <a href="#contact" class="btn btn-gold btn-lg-cta">Nhận tư vấn &amp; Báo giá</a>
               <a href="#pricing" class="btn btn-hero-secondary">Xem bảng giá dịch vụ</a>
             </div>
-            <p class="hostinger-guarantee">
-              Hỗ trợ kỹ thuật trực tiếp tại Gia Lai &bull; Bàn giao toàn bộ mã nguồn
-            </p>
           </div>
         </div>
       </section>
@@ -1474,25 +1468,57 @@
         </div>
       </section>
 
-      <!-- 9. Banner CTA Gold + Form Liên hệ Gia Lai -->
-      <section class="cta-banner" id="contact">
-        <div class="container cta-grid">
-          <div class="cta-copy">
-            <h2>
-              Sẵn sàng khởi tạo Website cho doanh nghiệp tại Gia Lai?
-            </h2>
-            <p>
-              Liên hệ ngay để được tư vấn tên miền đẹp, chọn mẫu giao diện phù hợp ngành nghề và nhận báo giá nhanh chóng.
-            </p>
-            <ul class="cta-meta">
-              <li><strong>Chi nhánh Gia Lai:</strong> TP. Pleiku, Tỉnh Gia Lai</li>
-              <li><strong>Hotline / Zalo:</strong> 0939 857 111 — 0962.630.824</li>
-              <li><strong>Email:</strong> info@sotagroup.vn &bull; <strong>Web:</strong> https://sota.ap.vn</li>
-            </ul>
-          </div>
+      <!-- 9. Banner CTA Gold gọn chuẩn signature Sota -->
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <div class="cta-box">
+            <div class="cta-copy">
+              <h2>SOTA — GIẢI PHÁP HỖ TRỢ DOANH NGHIỆP VIỆT</h2>
+              <p class="cta-lead">
+                <strong>"SOTA"</strong> viết tắt của <strong>State Of The Art — Hiện Đại Nhất</strong>.
+              </p>
+              <p>
+                Cung cấp giải pháp Website chuẩn SEO, Hosting NVMe, Tên miền chính chủ &amp; Marketing tổng thể tại TP.HCM và Chi nhánh Gia Lai.
+              </p>
+              <div class="cta-meta-inline">
+                <span><strong>VP Gia Lai:</strong> 02 Trần Bình Trọng, P. Quy Nhơn</span>
+                <span><strong>Hotline / Zalo:</strong> 0939 857 111 — 0962.630.824</span>
+                <span><strong>Email:</strong> info@sotagroup.vn</span>
+              </div>
+            </div>
 
+            <button
+              type="button"
+              class="cta-sota-btn"
+              id="open-contact-modal"
+            >
+              Liên hệ ngay <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal Form Tư vấn Miễn phí -->
+      <div
+        class="contact-modal"
+        id="contact-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+        hidden
+      >
+        <div class="contact-modal-backdrop" id="contact-modal-backdrop"></div>
+        <div class="contact-modal-dialog">
+          <button
+            type="button"
+            class="contact-modal-close"
+            id="close-contact-modal"
+            aria-label="Đóng biểu mẫu"
+          >
+            &times;
+          </button>
           <form class="contact-form" id="contact-form" novalidate>
-            <h3>Đăng ký tư vấn miễn phí</h3>
+            <h3 id="contact-modal-title">Đăng ký tư vấn miễn phí</h3>
             <div class="form-group">
               <label for="fullName">Họ và tên *</label>
               <input
@@ -1520,7 +1546,7 @@
                 <option value="seo">SEO &amp; Chăm sóc Web</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-dark btn-full">
+            <button type="submit" class="btn btn-gold btn-full">
               Gửi yêu cầu tư vấn
             </button>
             <p
@@ -1531,51 +1557,97 @@
             ></p>
           </form>
         </div>
-      </section>
+      </div>
       </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <h4>CÔNG TY TNHH CÔNG NGHỆ SOTA GROUP</h4>
-          <p>
-            MST: 0317108429 — Đơn vị thiết kế Website, cung cấp Hosting NVMe,
-            Tên miền và giải pháp chuyển đổi số đồng hành cùng doanh nghiệp Việt.
-          </p>
-        </div>
-        <div>
-          <h4>Dịch vụ</h4>
-          <ul>
-            <li><a href="#pricing">Thiết kế Website</a></li>
-            <li><a href="#domain-pricing">Đăng ký Tên miền</a></li>
-            <li><a href="#pricing">Hosting NVMe SSD</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Hệ thống văn phòng</h4>
-          <ul>
-            <li>Trụ sở: 160 Đường số 20, P. An Nhơn, TP.HCM</li>
-            <li>Chi nhánh: TP. Pleiku, Tỉnh Gia Lai</li>
-            <li><a href="#process">Quy trình thiết kế 6 bước</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Liên hệ</h4>
-          <ul>
-            <li><a href="tel:0939857111">Hotline/Zalo: 0939 857 111</a></li>
-            <li><a href="tel:0962630824">Gia Lai: 0962.630.824</a></li>
-            <li><a href="mailto:info@sotagroup.vn">info@sotagroup.vn</a></li>
-          </ul>
-        </div>
+    <!-- Footer (Opnest style: Chữ SOTA mọc lên từ sau đồi sóng Gold) -->
+    <footer class="site-footer footer-theme-gold" id="site-footer">
+      <div class="footer-bg-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+          <!-- Lớp đồi xa -->
+          <path fill="#f7ebd0" d="M0,120 C280,55 540,185 860,115 C1120,60 1290,110 1440,85 L1440,340 L0,340 Z" />
+          <!-- Chữ SOTA lấp ló sau ngọn đồi tiền cảnh -->
+          <text
+            x="50%"
+            y="292"
+            text-anchor="middle"
+            class="footer-svg-word"
+          >SOTA</text>
+          <!-- Lớp đồi tiền cảnh che nửa dưới chữ SOTA (úp úp mở mở) -->
+          <path fill="#deb96a" d="M0,210 C320,145 620,255 960,185 C1180,140 1320,185 1440,160 L1440,340 L0,340 Z" />
+          <path fill="#b8903e" d="M0,258 C360,215 720,295 1080,235 C1260,205 1360,238 1440,222 L1440,340 L0,340 Z" />
+          <path fill="#1b1710" d="M0,304 C400,278 820,330 1440,288 L1440,340 L0,340 Z" />
+        </svg>
       </div>
-      <div class="container footer-bottom">
-        <span>© 2026 Sota Group — Chi nhánh Gia Lai (sota.ap.vn)</span>
-        <a href="#hero">Lên đầu trang ↑</a>
+
+      <div class="container footer-content-layer">
+        <div class="footer-top-bar">
+          <div class="footer-top-brand">
+            <a href="#hero" class="footer-logo-wrap" aria-label="Trang chủ Sota Group">
+              <img src="images/sota-logo.png" alt="Sota Group" class="footer-logo" loading="lazy" />
+            </a>
+            <div>
+              <strong>CÔNG TY TNHH CÔNG NGHỆ SOTA GROUP</strong>
+              <span>MST / GPKD: 0317108429 • Tư vấn tận nơi từ Gia Lai đến Cà Mau</span>
+            </div>
+          </div>
+
+          <div class="footer-social-pills" aria-label="Kênh kết nối nhanh">
+            <a href="https://zalo.me/0939857111" target="_blank" rel="noopener noreferrer">Zalo OA</a>
+            <a href="https://sotagroup.vn/" target="_blank" rel="noopener noreferrer">SotaGroup.vn</a>
+            <a href="mailto:info@sotagroup.vn">info@sotagroup.vn</a>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <h4>Dịch vụ cốt lõi</h4>
+            <ul>
+              <li><a href="#projects">Thiết kế Website chuẩn SEO</a></li>
+              <li><a href="#domain-pricing">Đăng ký Tên miền chính chủ</a></li>
+              <li><a href="#pricing">Hosting NVMe SSD</a></li>
+              <li><a href="#services-showcase">Branding &amp; Quảng cáo Google</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Thông tin &amp; Quy trình</h4>
+            <ul>
+              <li><a href="#process">Quy trình thiết kế 6 bước</a></li>
+              <li><a href="#why-sota">Năng lực &amp; Đối tác SOTA</a></li>
+              <li><a href="#reviews">Cảm nhận khách hàng</a></li>
+              <li><a href="#contact">Đăng ký tư vấn miễn phí</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Hệ thống văn phòng</h4>
+            <ul>
+              <li><strong>Trụ sở TP.HCM:</strong> Tòa nhà T&amp;M Building, 160 Đường số 20, P. An Nhơn</li>
+              <li><strong>VP Chi nhánh:</strong> 02 Trần Bình Trọng, P. Quy Nhơn, Tỉnh Gia Lai</li>
+              <li><strong>Giờ làm việc:</strong> T2–T6 (08h–17h30) • T7 (08h–12h) • Kỹ thuật 24/7</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Tổng đài hỗ trợ</h4>
+            <ul class="footer-hotlines">
+              <li><a href="tel:0939857111"><span>Hotline tư vấn</span><strong>0939.857.111</strong></a></li>
+              <li><a href="tel:02862798839"><span>Phòng kỹ thuật</span><strong>028.6279.8839</strong></a></li>
+              <li><a href="tel:0962630824"><span>Kế toán &amp; Gia hạn</span><strong>0962.630.824</strong></a></li>
+              <li><a href="tel:0985528427"><span>Chăm sóc KH</span><strong>0985.528.427</strong></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2015 – 2026 SOTA Co.,LTD — Chi nhánh Gia Lai (sota.ap.vn)</span>
+          <a href="#hero" class="footer-top-btn">Lên đầu trang ↑</a>
+        </div>
       </div>
     </footer>
 
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=21"></script>
   </body>
 </html>
