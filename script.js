@@ -245,8 +245,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function syncFilterBtnByIndex(idx) {
     const cat = projectCards[idx]?.dataset.category;
     if (!cat) return;
-    const isAllActive =
-      document.querySelector('.filter-btn[data-filter="all"]')?.classList.contains("is-active");
+    const isAllActive = document
+      .querySelector('.filter-btn[data-filter="all"]')
+      ?.classList.contains("is-active");
     if (isAllActive) return;
     filterBtns.forEach((b) =>
       b.classList.toggle("is-active", b.dataset.filter === cat),
@@ -926,7 +927,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const featGrid = document.querySelector(".domain-featured-grid");
   const featDotsWrap = document.getElementById("domain-feat-dots");
   if (featGrid && featDotsWrap) {
-    const featCards = Array.from(featGrid.querySelectorAll(".domain-feat-card"));
+    const featCards = Array.from(
+      featGrid.querySelectorAll(".domain-feat-card"),
+    );
     const dots = featCards.map((_, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
