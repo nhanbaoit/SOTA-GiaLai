@@ -208,10 +208,101 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Sticky Split Bảng giá Tên miền (tự đổi Quốc tế <-> Việt Nam khi lướt)
   // 4. (Đã chuyển sang hiển thị song song cả Tên miền Quốc tế & Việt Nam)
 
-  // 5. Lọc dự án theo ngành + kéo ngang thanh filter
+  // 5. Center Spotlight Carousel cho Dự án + Đồng bộ Filter theo ngành
   const filterBar = document.querySelector(".filter-bar--sota");
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  const projPrev = document.getElementById("proj-prev");
+  const projNext = document.getElementById("proj-next");
+  const projCounter = document.getElementById("proj-counter");
+  let activeProjIndex = 0;
+
+  function renderSpotlight() {
+    const total = projectCards.length;
+    if (!total) return;
+    projectCards.forEach((card, i) => {
+      card.classList.remove(
+        "is-center",
+        "is-prev",
+        "is-next",
+        "is-far-prev",
+        "is-far-next",
+      );
+      let diff = i - activeProjIndex;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      if (diff === 0) card.classList.add("is-center");
+      else if (diff === -1) card.classList.add("is-prev");
+      else if (diff === 1) card.classList.add("is-next");
+      else if (diff === -2) card.classList.add("is-far-prev");
+      else if (diff === 2) card.classList.add("is-far-next");
+    });
+    if (projCounter) {
+      projCounter.textContent = `${String(activeProjIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+  }
+
+  function syncFilterBtnByIndex(idx) {
+    const cat = projectCards[idx]?.dataset.category;
+    if (!cat) return;
+    const isAllActive =
+      document.querySelector('.filter-btn[data-filter="all"]')?.classList.contains("is-active");
+    if (isAllActive) return;
+    filterBtns.forEach((b) =>
+      b.classList.toggle("is-active", b.dataset.filter === cat),
+    );
+  }
+
+  if (projectCards.length) {
+    renderSpotlight();
+    projPrev?.addEventListener("click", () => {
+      activeProjIndex =
+        (activeProjIndex - 1 + projectCards.length) % projectCards.length;
+      renderSpotlight();
+      syncFilterBtnByIndex(activeProjIndex);
+    });
+    projNext?.addEventListener("click", () => {
+      activeProjIndex = (activeProjIndex + 1) % projectCards.length;
+      renderSpotlight();
+      syncFilterBtnByIndex(activeProjIndex);
+    });
+    projectCards.forEach((card, i) => {
+      card.addEventListener("click", () => {
+        if (i === activeProjIndex) return;
+        activeProjIndex = i;
+        renderSpotlight();
+        syncFilterBtnByIndex(activeProjIndex);
+      });
+    });
+
+    // Touch swipe cho mobile
+    const stageEl = document.querySelector(".projects-stage");
+    let touchStartX = 0;
+    stageEl?.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
+    stageEl?.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          activeProjIndex =
+            dx < 0
+              ? (activeProjIndex + 1) % projectCards.length
+              : (activeProjIndex - 1 + projectCards.length) %
+                projectCards.length;
+          renderSpotlight();
+          syncFilterBtnByIndex(activeProjIndex);
+        }
+      },
+      { passive: true },
+    );
+  }
+
   if (filterBar) {
     filterBar.addEventListener(
       "wheel",
@@ -229,12 +320,18 @@ document.addEventListener("DOMContentLoaded", () => {
       filterBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       const filter = btn.dataset.filter;
-      projectCards.forEach((card) => {
-        card.classList.toggle(
-          "is-hidden",
-          filter !== "all" && card.dataset.category !== filter,
-        );
-      });
+      if (filter === "all") {
+        activeProjIndex = 0;
+        renderSpotlight();
+        return;
+      }
+      const targetIdx = projectCards.findIndex(
+        (card) => card.dataset.category === filter,
+      );
+      if (targetIdx !== -1) {
+        activeProjIndex = targetIdx;
+        renderSpotlight();
+      }
     });
   });
 
@@ -736,7 +833,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ".orbit-stage",
     ".domain-feat-card",
     ".domain-full-panel",
-    ".project-card",
+    ".projects-stage",
+    ".hosting-matrix-wrap",
     ".tier-card",
     ".svc-bento-card",
     ".process-morph-grid",
