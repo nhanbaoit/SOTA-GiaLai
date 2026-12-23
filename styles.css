@@ -1239,7 +1239,10 @@ select:focus-visible {
   border-bottom: none;
 }
 .domain-full-table tbody tr:hover {
-  background: #fcf8ed;
+  background: #f6ead0;
+}
+.domain-full-table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--gold-dark);
 }
 .domain-full-table td {
   padding: 13px 18px;
