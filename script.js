@@ -921,4 +921,53 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     updateFooterParallax();
   }
+
+  // Carousel 6 thẻ tên miền nổi bật trên Mobile (scroll-snap + dots)
+  const featGrid = document.querySelector(".domain-featured-grid");
+  const featDotsWrap = document.getElementById("domain-feat-dots");
+  if (featGrid && featDotsWrap) {
+    const featCards = Array.from(featGrid.querySelectorAll(".domain-feat-card"));
+    const dots = featCards.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `domain-feat-dot${i === 0 ? " is-active" : ""}`;
+      dot.setAttribute("aria-label", `Xem thẻ tên miền ${i + 1}`);
+      dot.addEventListener("click", () => {
+        featCards[i].scrollIntoView({
+          behavior: "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+      });
+      featDotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    let featScrollRaf = false;
+    featGrid.addEventListener(
+      "scroll",
+      () => {
+        if (featScrollRaf) return;
+        featScrollRaf = true;
+        requestAnimationFrame(() => {
+          featScrollRaf = false;
+          const center = featGrid.scrollLeft + featGrid.clientWidth / 2;
+          let closestIdx = 0;
+          let minDist = Infinity;
+          featCards.forEach((card, i) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+            const dist = Math.abs(cardCenter - center);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = i;
+            }
+          });
+          dots.forEach((d, i) =>
+            d.classList.toggle("is-active", i === closestIdx),
+          );
+        });
+      },
+      { passive: true },
+    );
+  }
 });
