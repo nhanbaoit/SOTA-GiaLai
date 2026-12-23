@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Thiết kế Website, Hosting &amp; Tên miền Gia Lai | Sota Group</title>
+    <title>Thiết kế Website Gia Lai — Sota Group | Hosting &amp; Tên miền</title>
     <meta
       name="description"
       content="Thiết kế Website chuẩn SEO, Hosting NVMe &amp; Tên miền chính chủ tại Gia Lai. Hỗ trợ kỹ thuật 24/7 bởi Sota Group."
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Sota Group - Chi nhánh Gia Lai" />
     <meta
       property="og:title"
-      content="Thiết kế Website, Hosting &amp; Tên miền Gia Lai | Sota Group"
+      content="Thiết kế Website Gia Lai — Sota Group | Hosting &amp; Tên miền"
     />
     <meta
       property="og:description"
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Thiết kế Website, Hosting &amp; Tên miền Gia Lai | Sota Group"
+      content="Thiết kế Website Gia Lai — Sota Group | Hosting &amp; Tên miền"
     />
     <meta
       name="twitter:description"
@@ -85,37 +85,12 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=30" />
+    <link rel="stylesheet" href="styles.css?v=31" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
 
-    <!-- 1. Topbar Gold Gradient (Giống trang gốc sotagroup.vn) -->
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <div class="topbar-left">
-          <a href="tel:02862798839">Kỹ thuật: 028.6279.8839</a>
-          <a href="tel:0962630824">Kế toán: 0962.630.824</a>
-        </div>
-        <div class="topbar-right">
-          <a href="#why-sota">Về Sota</a>
-          <span>|</span>
-          <a href="#services-showcase">Tiện Ích</a>
-          <span>|</span>
-          <a href="#projects">Case Study</a>
-          <span>|</span>
-          <a href="#process">Kiến Thức</a>
-          <span>|</span>
-          <a href="#contact">Tuyển Dụng</a>
-          <span>|</span>
-          <a href="#reviews">Hoạt Động</a>
-          <span>|</span>
-          <a href="#contact">Liên Hệ</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Navbar (Giống trang gốc sotagroup.vn) -->
+    <!-- Navbar 1 hàng kiểu Hostinger (gộp gọn, bỏ topbar) -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#hero" class="brand" aria-label="Sota Group Chi nhánh Gia Lai">
@@ -414,6 +389,13 @@
         <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
         <div class="header-actions">
+          <a href="tel:0939857111" class="header-hotline" title="Hotline tư vấn Gia Lai">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>0939.857.111</span>
+          </a>
+          <a href="#contact" class="header-cta">Tư vấn ngay</a>
           <button
             type="button"
             class="menu-toggle"
@@ -429,57 +411,51 @@
     </header>
 
     <main id="main-content">
-      <!-- 2. Hero kiểu Hostinger (Thanh tìm tên miền trên + Giới thiệu & CTA ở giữa) -->
-      <section class="hero-hostinger" id="hero">
+      <!-- 2. Hero Domain-First kiểu Spaceship -->
+      <section class="hero-spaceship" id="hero">
         <div class="container">
-          <!-- Thanh tìm tên miền gọn ở phía trên -->
-          <div class="hostinger-search-row" id="domain-search">
-            <form class="hostinger-search-bar" id="domain-search-form">
-              <span class="h-search-icon" aria-hidden="true">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-              </span>
-              <label class="sr-only" for="domain-input"
-                >Nhập tên miền bạn muốn kiểm tra</label
-              >
-              <input
-                type="text"
-                id="domain-input"
-                placeholder="Nhập tên miền bạn muốn kiểm tra (vd: sotagialai.vn)"
-              />
-              <button type="submit" class="btn btn-gold btn-sm">
-                Kiểm tra ngay
-              </button>
-            </form>
-          </div>
-          <p
-            class="domain-result hostinger-domain-result"
-            id="domain-result"
-            aria-live="polite"
-          ></p>
+          <div class="spaceship-hero-center" id="domain-search">
+            <label class="spaceship-kicker" for="domain-input">
+              Nhập tên miền doanh nghiệp của bạn...
+            </label>
 
-          <!-- Khối Giới thiệu & Nút hành động ở trung tâm -->
-          <div class="hostinger-center-copy">
-            <h1>Thương hiệu của bạn, trực tuyến &amp; chuyên nghiệp.</h1>
-            <div class="hostinger-cta-group">
-              <a href="#contact" class="btn btn-gold btn-lg-cta"
-                >Nhận tư vấn &amp; Báo giá</a
-              >
-              <a href="#pricing" class="btn btn-hero-secondary"
-                >Xem bảng giá dịch vụ</a
-              >
-            </div>
+            <form class="spaceship-giant-form" id="domain-search-form">
+              <div class="spaceship-input-box">
+                <input
+                  type="text"
+                  id="domain-input"
+                  class="spaceship-giant-input"
+                  placeholder="sotagialai.vn"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <span
+                  class="spaceship-input-tooltip"
+                  id="domain-tooltip"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Vui lòng nhập tên miền (vd: sotagialai.vn)
+                </span>
+              </div>
+
+              <h1 class="spaceship-tagline">
+                Khởi tạo thương hiệu trực tuyến.<br />
+                Đăng ký tên miền &amp; Website chuẩn SEO.
+              </h1>
+
+              <div class="spaceship-cta-group">
+                <button type="submit" class="btn btn-gold spaceship-search-btn">
+                  Kiểm tra ngay
+                </button>
+              </div>
+            </form>
+
+            <p
+              class="domain-result spaceship-domain-result"
+              id="domain-result"
+              aria-live="polite"
+            ></p>
           </div>
         </div>
       </section>
@@ -649,7 +625,7 @@
           </nav>
         </div>
 
-        <!-- 3. Bảng giá Tên miền Quốc tế & Việt Nam (hiển thị cả 2 nhóm trực quan) -->
+        <!-- 3. Bảng giá Tên miền (6 thẻ nổi bật kiểu Spaceship + Bảng chi tiết 41 đuôi) -->
         <section class="section" id="domain-pricing">
           <div class="container">
             <div class="section-center">
@@ -659,85 +635,214 @@
               </h2>
             </div>
 
-            <div class="domain-dual-grid">
-              <div class="domain-block domain-block--intl">
-                <h3 class="block-label">
-                  Tên miền <span class="text-gold">Quốc tế</span>
-                </h3>
-                <p class="block-desc">
-                  Cấp phát bởi tổ chức ICANN, phổ biến và sử dụng tại hầu hết
-                  các quốc gia trên thế giới.
+            <div class="domain-featured-grid">
+              <article class="domain-feat-card">
+                <div class="domain-feat-top">
+                  <h3>.vn</h3>
+                  <span class="domain-feat-badge">Phổ biến</span>
+                </div>
+                <p class="domain-feat-desc">
+                  Khẳng định thương hiệu &amp; bảo hộ pháp lý tại Việt Nam.
                 </p>
-                <div class="price-table-card price-table-2col">
-                  <div class="price-col">
-                    <div class="table-row">
-                      <strong>.COM</strong><span>448.200đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.ORG</strong><span>385.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.US</strong><span>259.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.ASIA</strong><span>439.000đ</span>
-                    </div>
-                  </div>
-                  <div class="price-col">
-                    <div class="table-row">
-                      <strong>.NET</strong><span>490.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.EU</strong><span>368.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.BIZ</strong><span>429.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.PRO</strong><span>750.000đ</span>
-                    </div>
-                  </div>
+                <div class="domain-feat-price">
+                  <strong>825.000đ</strong>
+                  <span>Gia hạn 480.000đ/năm</span>
+                </div>
+                <button
+                  type="button"
+                  class="domain-feat-btn"
+                  data-tld=".vn"
+                >
+                  Kiểm tra .vn
+                </button>
+              </article>
+
+              <article class="domain-feat-card">
+                <div class="domain-feat-top">
+                  <h3>.com.vn</h3>
+                  <span class="domain-feat-badge">Doanh nghiệp</span>
+                </div>
+                <p class="domain-feat-desc">
+                  Lựa chọn hàng đầu cho công ty thương mại &amp; dịch vụ.
+                </p>
+                <div class="domain-feat-price">
+                  <strong>695.000đ</strong>
+                  <span>Gia hạn 360.000đ/năm</span>
+                </div>
+                <button
+                  type="button"
+                  class="domain-feat-btn"
+                  data-tld=".com.vn"
+                >
+                  Kiểm tra .com.vn
+                </button>
+              </article>
+
+              <article class="domain-feat-card">
+                <div class="domain-feat-top">
+                  <h3>.com</h3>
+                  <span class="domain-feat-badge">Quốc tế</span>
+                </div>
+                <p class="domain-feat-desc">
+                  Tên miền thương mại toàn cầu phổ biến và uy tín nhất.
+                </p>
+                <div class="domain-feat-price">
+                  <strong>448.200đ</strong>
+                  <span>Gia hạn 448.200đ/năm</span>
+                </div>
+                <button
+                  type="button"
+                  class="domain-feat-btn"
+                  data-tld=".com"
+                >
+                  Kiểm tra .com
+                </button>
+              </article>
+
+              <article class="domain-feat-card">
+                <div class="domain-feat-top">
+                  <h3>.net</h3>
+                </div>
+                <p class="domain-feat-desc">
+                  Phù hợp cho doanh nghiệp công nghệ, hạ tầng &amp; dịch vụ số.
+                </p>
+                <div class="domain-feat-price">
+                  <strong>490.000đ</strong>
+                  <span>Gia hạn 490.000đ/năm</span>
+                </div>
+                <button
+                  type="button"
+                  class="domain-feat-btn"
+                  data-tld=".net"
+                >
+                  Kiểm tra .net
+                </button>
+              </article>
+
+              <article class="domain-feat-card">
+                <div class="domain-feat-top">
+                  <h3>.org</h3>
+                </div>
+                <p class="domain-feat-desc">
+                  Chuẩn mực cho tổ chức, hiệp hội và dự án cộng đồng.
+                </p>
+                <div class="domain-feat-price">
+                  <strong>385.000đ</strong>
+                  <span>Gia hạn 385.000đ/năm</span>
+                </div>
+                <button
+                  type="button"
+                  class="domain-feat-btn"
+                  data-tld=".org"
+                >
+                  Kiểm tra .org
+                </button>
+              </article>
+
+              <article class="domain-feat-card">
+                <div class="domain-feat-top">
+                  <h3>.edu.vn</h3>
+                  <span class="domain-feat-badge">Giáo dục</span>
+                </div>
+                <p class="domain-feat-desc">
+                  Dành riêng cho trường học, trung tâm đào tạo tại Việt Nam.
+                </p>
+                <div class="domain-feat-price">
+                  <strong>400.000đ</strong>
+                  <span>Gia hạn 200.000đ/năm</span>
+                </div>
+                <button
+                  type="button"
+                  class="domain-feat-btn"
+                  data-tld=".edu.vn"
+                >
+                  Kiểm tra .edu.vn
+                </button>
+              </article>
+            </div>
+
+            <div class="domain-more-wrap">
+              <a
+                href="#domain-full-pricing"
+                class="btn btn-hero-secondary domain-more-btn"
+              >
+                Xem tất cả &darr;
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3B. Section Bảng giá đầy đủ 41 đuôi tên miền (ngay trên trang chủ) -->
+        <section class="section section-domain-full" id="domain-full-pricing">
+          <div class="container">
+            <div class="section-center">
+              <h2>
+                Bảng giá <span class="text-gold">tên miền</span> chính thức
+              </h2>
+              <p>
+                Minh bạch phí khởi tạo, phí duy trì hàng năm và miễn phí chuyển đổi (Transfer)
+              </p>
+            </div>
+
+            <div class="domain-full-panel domain-full-panel--page" id="domain-full-panel">
+              <div class="domain-full-head">
+                <div class="domain-full-search">
+                  <label class="sr-only" for="tld-search-input"
+                    >Tìm kiếm đuôi tên miền</label
+                  >
+                  <input
+                    type="text"
+                    id="tld-search-input"
+                    placeholder="Tìm nhanh đuôi tên miền (vd: .vn, .com, .tech)..."
+                  />
+                </div>
+                <div
+                  class="domain-full-filters"
+                  role="tablist"
+                  aria-label="Nhóm tên miền"
+                >
+                  <button
+                    type="button"
+                    class="domain-group-btn is-active"
+                    data-group="all"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Tất cả
+                  </button>
+                  <button
+                    type="button"
+                    class="domain-group-btn"
+                    data-group="vn"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Việt Nam
+                  </button>
+                  <button
+                    type="button"
+                    class="domain-group-btn"
+                    data-group="intl"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Quốc tế
+                  </button>
                 </div>
               </div>
 
-              <div class="domain-block domain-block--vn">
-                <h3 class="block-label">
-                  Tên miền <span class="text-gold">Việt Nam</span>
-                </h3>
-                <p class="block-desc">
-                  Quản lý bởi Trung tâm Internet VN (VNNIC), bảo hộ pháp lý và
-                  ưu tiên hiển thị tại Việt Nam.
-                </p>
-                <div class="price-table-card price-table-2col">
-                  <div class="price-col">
-                    <div class="table-row">
-                      <strong>.VN</strong><span>825.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.NET.VN</strong><span>695.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.INFO.VN</strong><span>400.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.BIZ.VN</strong><span>445.000đ</span>
-                    </div>
-                  </div>
-                  <div class="price-col">
-                    <div class="table-row">
-                      <strong>.COM.VN</strong><span>695.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.EDU.VN</strong><span>400.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.GOV.VN</strong><span>400.000đ</span>
-                    </div>
-                    <div class="table-row">
-                      <strong>.HEALTH.VN</strong><span>200.000đ</span>
-                    </div>
-                  </div>
-                </div>
+              <div class="domain-full-table-wrap">
+                <table class="domain-full-table">
+                  <thead>
+                    <tr>
+                      <th>Tên miền</th>
+                      <th>Phí khởi tạo</th>
+                      <th>Phí duy trì hàng năm</th>
+                      <th>Phí Transfer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="domain-full-tbody"></tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -911,6 +1016,7 @@
             <div class="pricing-panel is-active" id="tab-hosting-personal">
               <div class="grid-3">
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 3GB Dung lượng</h3>
                   <p class="tier-sub">Website cá nhân, landing page</p>
                   <div class="tier-price">279.000đ<span>/tháng</span></div>
@@ -942,6 +1048,7 @@
                   >
                 </article>
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 5GB Dung lượng</h3>
                   <p class="tier-sub">Cửa hàng nhỏ, blog chuyên sâu</p>
                   <div class="tier-price">406.000đ<span>/tháng</span></div>
@@ -962,6 +1069,7 @@
             <div class="pricing-panel" id="tab-hosting-standard">
               <div class="grid-3">
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 16GB Dung lượng</h3>
                   <p class="tier-sub">Doanh nghiệp vừa &amp; nhỏ</p>
                   <div class="tier-price">840.000đ<span>/tháng</span></div>
@@ -993,6 +1101,7 @@
                   >
                 </article>
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 30GB Dung lượng</h3>
                   <p class="tier-sub">Hệ thống nhiều website con</p>
                   <div class="tier-price">1.340.000đ<span>/tháng</span></div>
@@ -1013,6 +1122,7 @@
             <div class="pricing-panel" id="tab-hosting-pro">
               <div class="grid-3">
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 100GB Dung lượng</h3>
                   <p class="tier-sub">Doanh nghiệp lưu lượng lớn</p>
                   <div class="tier-price">3.888.000đ<span>/tháng</span></div>
@@ -1028,7 +1138,6 @@
                   >
                 </article>
                 <article class="tier-card tier-card--featured">
-                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 120GB Dung lượng</h3>
                   <p class="tier-sub">Sàn TMĐT &amp; hệ thống doanh nghiệp</p>
                   <div class="tier-price">4.428.000đ<span>/tháng</span></div>
@@ -1045,6 +1154,7 @@
                   >
                 </article>
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 130GB Dung lượng</h3>
                   <p class="tier-sub">Tối ưu hiệu năng đa dịch vụ</p>
                   <div class="tier-price">4.430.000đ<span>/tháng</span></div>
@@ -1065,6 +1175,7 @@
             <div class="pricing-panel" id="tab-hosting-vip">
               <div class="grid-3">
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 300GB Dung lượng</h3>
                   <p class="tier-sub">Hạ tầng chuyên biệt cao cấp</p>
                   <div class="tier-price">8.000.000đ<span>/tháng</span></div>
@@ -1097,6 +1208,7 @@
                   >
                 </article>
                 <article class="tier-card">
+                  <span class="tier-badge">BEST SELLER</span>
                   <h3>Gói 1TB Dung lượng</h3>
                   <p class="tier-sub">Tài nguyên tối đa &amp; ưu tiên 24/7</p>
                   <div class="tier-price">16.000.000đ<span>/tháng</span></div>
@@ -1159,155 +1271,111 @@
           </div>
         </section>
 
-        <!-- 5B. Dịch vụ Mở rộng (Split Showcase Carousel) -->
-        <section class="section section-muted" id="services-showcase">
-          <div class="container svc-split">
-            <div class="svc-left">
-              <h2>Dịch vụ mở rộng</h2>
-              <span class="svc-line" aria-hidden="true"></span>
+        <!-- 5B. Dịch vụ Mở rộng (Bento Grid 2x2 bất đối xứng kiểu Dynadot) -->
+        <section class="section section-svc-bento" id="services-showcase">
+          <div class="container">
+            <div class="section-center svc-bento-head">
+              <h2>Dịch vụ <span class="text-gold">mở rộng</span></h2>
               <p>
-                Sota Group Chi nhánh Gia Lai cung cấp hệ sinh thái giải pháp số
-                đồng bộ từ thiết kế website, xây dựng thương hiệu đến vận hành
-                và tăng trưởng doanh thu.
+                Hệ sinh thái giải pháp số đồng bộ từ thiết kế website, thương hiệu đến vận hành và tăng trưởng doanh thu.
               </p>
-              <a href="#contact" class="svc-all-btn"
-                >Xem tất cả <span>—</span></a
-              >
             </div>
 
-            <div class="svc-right">
-              <div class="svc-viewport">
-                <div class="svc-track" id="svc-track">
-                  <article class="svc-card svc-bg-1">
-                    <div class="svc-overlay"></div>
-                    <div class="svc-card-top">
-                      <div class="svc-icon-box">
-                        <img
-                          src="images/svc-web.png"
-                          alt="Thiết kế Website"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span class="svc-badge">Chuẩn UX/UI &amp; SEO</span>
-                    </div>
-                    <div class="svc-card-content">
-                      <h3>THIẾT KẾ WEBSITE CHUYÊN NGHIỆP</h3>
-                      <p>
-                        Giao diện độc quyền theo ngành nghề, chuẩn SEO Google,
-                        tối ưu tốc độ và hiển thị hoàn hảo trên mọi thiết bị.
-                      </p>
-                    </div>
-                    <a
-                      href="#contact"
-                      class="svc-arrow-btn"
-                      aria-label="Tư vấn Thiết kế Website"
-                      >→</a
-                    >
-                  </article>
-
-                  <article class="svc-card svc-bg-2">
-                    <div class="svc-overlay"></div>
-                    <div class="svc-card-top">
-                      <div class="svc-icon-box">
-                        <img
-                          src="images/svc-brand.png"
-                          alt="Branding &amp; Nhận diện thương hiệu"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span class="svc-badge">3.000+ Hồ sơ năng lực</span>
-                    </div>
-                    <div class="svc-card-content">
-                      <h3>BRANDING &amp; NHẬN DIỆN THƯƠNG HIỆU</h3>
-                      <p>
-                        Thiết kế logo, bộ nhận diện thương hiệu đồng bộ từ ấn
-                        phẩm văn phòng đến hình ảnh trên nền tảng số.
-                      </p>
-                    </div>
-                    <a
-                      href="#contact"
-                      class="svc-arrow-btn"
-                      aria-label="Tư vấn Branding"
-                      >→</a
-                    >
-                  </article>
-
-                  <article class="svc-card svc-bg-3">
-                    <div class="svc-overlay"></div>
-                    <div class="svc-card-top">
-                      <div class="svc-icon-box">
-                        <img
-                          src="images/svc-care.png"
-                          alt="Quản trị &amp; Chăm sóc Website"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span class="svc-badge">Vận hành đa kênh 24/7</span>
-                    </div>
-                    <div class="svc-card-content">
-                      <h3>QUẢN TRỊ &amp; CHĂM SÓC WEBSITE</h3>
-                      <p>
-                        Cập nhật nội dung chuẩn SEO định kỳ, sao lưu dữ liệu an
-                        toàn và bảo mật hệ thống 24/7 tại Gia Lai.
-                      </p>
-                    </div>
-                    <a
-                      href="#contact"
-                      class="svc-arrow-btn"
-                      aria-label="Tư vấn Quản trị Web"
-                      >→</a
-                    >
-                  </article>
-
-                  <article class="svc-card svc-bg-4">
-                    <div class="svc-overlay"></div>
-                    <div class="svc-card-top">
-                      <div class="svc-icon-box">
-                        <img
-                          src="images/svc-ads.png"
-                          alt="Quảng cáo Google &amp; Đa kênh"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span class="svc-badge">Google Premier từ 2018</span>
-                    </div>
-                    <div class="svc-card-content">
-                      <h3>QUẢNG CÁO GOOGLE &amp; ĐA KÊNH</h3>
-                      <p>
-                        Triển khai chiến dịch Google Ads, SEO tổng thể và tối ưu
-                        chuyển đổi tiếp cận đúng khách hàng mục tiêu.
-                      </p>
-                    </div>
-                    <a
-                      href="#contact"
-                      class="svc-arrow-btn"
-                      aria-label="Tư vấn Quảng cáo"
-                      >→</a
-                    >
-                  </article>
+            <div class="svc-bento-grid">
+              <!-- Hàng 1 - Trái (Nhỏ - 5/12): Thiết kế Web -->
+              <article class="svc-bento-card svc-bento-card--sm">
+                <div class="svc-bento-visual" aria-hidden="true">
+                  <div class="bento-icon-stage">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                      <line x1="3" y1="9" x2="21" y2="9" />
+                      <path d="M9 14l-2 2 2 2" />
+                      <path d="M15 14l2 2-2 2" />
+                      <line x1="12.5" y1="13.5" x2="11.5" y2="18.5" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
+                <div class="svc-bento-body">
+                  <h3>Thiết kế Web</h3>
+                  <p>
+                    SOTA Group là công ty cung cấp dịch vụ thiết kế website
+                    chuyên nghiệp, chuẩn UX/UI, chuẩn SEO.
+                  </p>
+                  <a href="#contact" class="svc-bento-link"
+                    >Nhận tư vấn Thiết kế Web <span aria-hidden="true">&rsaquo;</span></a
+                  >
+                </div>
+              </article>
 
-              <div class="svc-dots" id="svc-dots" aria-label="Chuyển dịch vụ">
-                <button
-                  type="button"
-                  class="svc-dot is-active"
-                  data-idx="0"
-                  aria-label="Slide 1"
-                ></button>
-                <button
-                  type="button"
-                  class="svc-dot"
-                  data-idx="1"
-                  aria-label="Slide 2"
-                ></button>
-                <button
-                  type="button"
-                  class="svc-dot"
-                  data-idx="2"
-                  aria-label="Slide 3"
-                ></button>
-              </div>
+              <!-- Hàng 1 - Phải (Lớn - 7/12): Branding -->
+              <article class="svc-bento-card svc-bento-card--lg">
+                <div class="svc-bento-visual" aria-hidden="true">
+                  <div class="bento-icon-stage">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                      <path d="M2 12l10 5 10-5" />
+                      <path d="M2 17l10 5 10-5" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="svc-bento-body">
+                  <h3>Branding</h3>
+                  <p>
+                    Thiết kế hồ sơ năng lực chuyên nghiệp, ấn tượng, khả năng
+                    trúng thầu cao. Hơn 3.000+ hồ sơ năng lực đã được SOTA
+                    triển khai.
+                  </p>
+                  <a href="#contact" class="svc-bento-link"
+                    >Tư vấn Branding <span aria-hidden="true">&rsaquo;</span></a
+                  >
+                </div>
+              </article>
+
+              <!-- Hàng 2 - Trái (Lớn - 7/12): Quản trị -->
+              <article class="svc-bento-card svc-bento-card--lg">
+                <div class="svc-bento-visual" aria-hidden="true">
+                  <div class="bento-icon-stage">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2.5" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                      <path d="M7 11l3-3 3 2 4-4" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="svc-bento-body">
+                  <h3>Quản trị</h3>
+                  <p>
+                    Hệ sinh thái Quản trị web / Quản trị Fanpage / Quản trị
+                    Zalo / Quản trị Shopee / Quản trị TikTok chuyên nghiệp.
+                  </p>
+                  <a href="#contact" class="svc-bento-link"
+                    >Tư vấn Quản trị <span aria-hidden="true">&rsaquo;</span></a
+                  >
+                </div>
+              </article>
+
+              <!-- Hàng 2 - Phải (Nhỏ - 5/12): Quảng cáo -->
+              <article class="svc-bento-card svc-bento-card--sm">
+                <div class="svc-bento-visual" aria-hidden="true">
+                  <div class="bento-icon-stage">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 11l18-5v12L3 14v-3z" />
+                      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="svc-bento-body">
+                  <h3>Quảng cáo</h3>
+                  <p>
+                    Đối tác Cao cấp của Google (Google Premier) từ năm 2018.
+                    Kinh nghiệm cài đặt và tối ưu quảng cáo Google.
+                  </p>
+                  <a href="#contact" class="svc-bento-link"
+                    >Tư vấn Quảng cáo <span aria-hidden="true">&rsaquo;</span></a
+                  >
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -1444,149 +1512,101 @@
 
         <section class="section section-compact">
           <div class="container logos-band">
-            <div class="logos-head">
-              <h2 class="logos-title">
-                <span class="text-gold">12.000+</span> khách hàng doanh nghiệp
+            <div class="orbit-header">
+              <span class="orbit-kicker">SOTA GROUP · HỆ SINH THÁI ĐỐI TÁC</span>
+              <h2 class="orbit-title">
+                <span class="text-gold">12.000+</span> KHÁCH HÀNG &amp; ĐỐI TÁC CHIẾN LƯỢC
               </h2>
-              <span class="logos-note"
-                >Đồng hành cùng doanh nghiệp đa lĩnh vực</span
-              >
-            </div>
-            <div class="logo-marquee" aria-label="Logo khách hàng doanh nghiệp">
-              <div class="logo-marquee-track logo-marquee-track--right">
-                <div class="logo-group">
-                  <div class="partner-logo-box">
-                    <img src="images/partner-1.png" alt="Coteccons" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img src="images/partner-2.png" alt="Tập đoàn Đèo Cả" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img src="images/partner-3.png" alt="Austdoor" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img src="images/partner-4.png" alt="Fecon" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/partner-5.png"
-                      alt="Bún Tươi Nguyễn Bính"
-                    />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img src="images/partner-6.png" alt="Nhị Bình Plastic" />
-                  </div>
-                </div>
-                <div class="logo-group" aria-hidden="true">
-                  <div class="partner-logo-box">
-                    <img src="images/partner-1.png" alt="Đối tác Coteccons" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/partner-2.png"
-                      alt="Đối tác Tập đoàn Đèo Cả"
-                    />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img src="images/partner-3.png" alt="Đối tác Austdoor" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img src="images/partner-4.png" alt="Đối tác Fecon" />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/partner-5.png"
-                      alt="Đối tác Bún Tươi Nguyễn Bính"
-                    />
-                  </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/partner-6.png"
-                      alt="Đối tác Nhị Bình Plastic"
-                    />
-                  </div>
-                </div>
-              </div>
+              <p class="orbit-sub">
+                Đồng hành cùng doanh nghiệp đa lĩnh vực và các trường đại học, cao đẳng uy tín.
+              </p>
             </div>
 
-            <div class="logos-head logos-head--sub">
-              <h2 class="logos-title">
-                Đối tác liên kết <span class="text-gold">chiến lược</span>
-              </h2>
-              <span class="logos-note"
-                >Hợp tác đào tạo &amp; chuyển giao công nghệ</span
-              >
-            </div>
-            <div
-              class="logo-marquee logo-marquee--edu"
-              aria-label="Logo đối tác liên kết chiến lược"
-            >
-              <div class="logo-marquee-track">
-                <div class="logo-group">
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-1.png"
-                      alt="Đại học Công Thương TP.HCM (HUIT)"
-                    />
+            <div class="orbit-stage" aria-label="Hệ sinh thái khách hàng và đối tác SOTA">
+              <div class="orbit-rings" aria-hidden="true">
+                <div class="orbit-ring orbit-ring--2"></div>
+                <div class="orbit-ring orbit-ring--1"></div>
+              </div>
+
+              <div class="orbit-center">
+                <img src="images/sota-logo.png" alt="Sota Group" />
+              </div>
+
+              <div class="orbit-nodes">
+                <!-- Vòng trong: 11 Đối tác liên kết trường học (chia đều 360° / 11) -->
+                <div class="orbit-track orbit-track--1">
+                  <div class="orbit-node orbit-r1" style="--a: 0deg">
+                    <div class="orbit-badge" data-label="Đại học FPT"><img src="images/06fptuniversitycantho-17790.png" alt="Đại học FPT" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-2.png"
-                      alt="Đại học Công nghệ TP.HCM (HUTECH)"
-                    />
+                  <div class="orbit-node orbit-r1" style="--a: 32.7deg">
+                    <div class="orbit-badge" data-label="Đại học Văn Lang"><img src="images/05vanlanguniversity-46300.png" alt="Đại học Văn Lang" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-3.png"
-                      alt="Cao đẳng Kinh tế Đối ngoại (COFER)"
-                    />
+                  <div class="orbit-node orbit-r1" style="--a: 65.4deg">
+                    <div class="orbit-badge" data-label="Đại học Công Thương TP.HCM (HUIT)"><img src="images/10huituniversity-24940.png" alt="Đại học Công Thương TP.HCM (HUIT)" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-4.png"
-                      alt="Cao đẳng Công nghệ Thủ Đức (TDC)"
-                    />
+                  <div class="orbit-node orbit-r1" style="--a: 98.2deg">
+                    <div class="orbit-badge" data-label="Đại học Công nghệ TP.HCM (HUTECH)"><img src="images/09hutechuniversity-44960.png" alt="Đại học Công nghệ TP.HCM (HUTECH)" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img src="images/edu-5.png" alt="Đại học FPT" />
+                  <div class="orbit-node orbit-r1" style="--a: 130.9deg">
+                    <div class="orbit-badge" data-label="Đại học Ngoại ngữ - Tin học (HUFLIT)"><img src="images/images-96790.png" alt="Đại học Ngoại ngữ - Tin học (HUFLIT)" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img src="images/edu-6.png" alt="Đại học Văn Lang" />
+                  <div class="orbit-node orbit-r1" style="--a: 163.6deg">
+                    <div class="orbit-badge" data-label="Đại học Văn Hiến"><img src="images/01vanhienuniversity-52310.png" alt="Đại học Văn Hiến" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r1" style="--a: 196.4deg">
+                    <div class="orbit-badge" data-label="Đại học Nguyễn Tất Thành"><img src="images/19nguyen-tat-thanh-8570.jpg" alt="Đại học Nguyễn Tất Thành" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r1" style="--a: 229.1deg">
+                    <div class="orbit-badge" data-label="Cao đẳng FPT Polytechnic"><img src="images/images-8033.jpg" alt="Cao đẳng FPT Polytechnic" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r1" style="--a: 261.8deg">
+                    <div class="orbit-badge" data-label="Cao đẳng Công nghệ Thủ Đức (TDC)"><img src="images/07caodangcongnghethuduc-80700.png" alt="Cao đẳng Công nghệ Thủ Đức (TDC)" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r1" style="--a: 294.5deg">
+                    <div class="orbit-badge" data-label="Cao đẳng Kinh tế Đối ngoại (COFER)"><img src="images/08caodangkinhtedoingoai-98900.png" alt="Cao đẳng Kinh tế Đối ngoại (COFER)" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r1" style="--a: 327.3deg">
+                    <div class="orbit-badge" data-label="Cao đẳng CNTT TP.HCM (ITC)"><img src="images/02caodangcongnghethongtintphcm-78890.png" alt="Cao đẳng CNTT TP.HCM (ITC)" /></div>
                   </div>
                 </div>
-                <div class="logo-group" aria-hidden="true">
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-1.png"
-                      alt="Đối tác Đại học Công Thương TP.HCM (HUIT)"
-                    />
+
+                <!-- Vòng ngoài: 12 Khách hàng doanh nghiệp (chia đều 30°, quay ngược chiều) -->
+                <div class="orbit-track orbit-track--2">
+                  <div class="orbit-node orbit-r2" style="--a: -75deg">
+                    <div class="orbit-badge" data-label="Coteccons"><img src="images/khach-hang-cua-sao-kim-10-coteccons-1-21420.png" alt="Coteccons" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-2.png"
-                      alt="Đối tác Đại học Công nghệ TP.HCM (HUTECH)"
-                    />
+                  <div class="orbit-node orbit-r2" style="--a: -45deg">
+                    <div class="orbit-badge" data-label="Tập đoàn Đèo Cả"><img src="images/khach-hang-cua-sao-kim-12-deoca-28480.png" alt="Tập đoàn Đèo Cả" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-3.png"
-                      alt="Đối tác Cao đẳng Kinh tế Đối ngoại (COFER)"
-                    />
+                  <div class="orbit-node orbit-r2" style="--a: -15deg">
+                    <div class="orbit-badge" data-label="Austdoor"><img src="images/khach-hang-cua-sao-kim-18-austdoor-98060.png" alt="Austdoor" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-4.png"
-                      alt="Đối tác Cao đẳng Công nghệ Thủ Đức (TDC)"
-                    />
+                  <div class="orbit-node orbit-r2" style="--a: 15deg">
+                    <div class="orbit-badge" data-label="Fecon"><img src="images/khach-hang-cua-sao-kim-21-fecon-68280.png" alt="Fecon" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img src="images/edu-5.png" alt="Đối tác Đại học FPT" />
+                  <div class="orbit-node orbit-r2" style="--a: 45deg">
+                    <div class="orbit-badge" data-label="Uni-President"><img src="images/khach-hang-cua-sao-kim-24-uni-president-84450.png" alt="Uni-President" /></div>
                   </div>
-                  <div class="partner-logo-box">
-                    <img
-                      src="images/edu-6.png"
-                      alt="Đối tác Đại học Văn Lang"
-                    />
+                  <div class="orbit-node orbit-r2" style="--a: 75deg">
+                    <div class="orbit-badge" data-label="Tập đoàn Sơn Hà"><img src="images/khach-hang-cua-sao-kim-32-sonha-88390.png" alt="Tập đoàn Sơn Hà" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r2" style="--a: 105deg">
+                    <div class="orbit-badge" data-label="Tonkin Land"><img src="images/khach-hang-cua-sao-kim-33-tonkin-land-53900.png" alt="Tonkin Land" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r2" style="--a: 135deg">
+                    <div class="orbit-badge" data-label="Bún Tươi Nguyễn Bính"><img src="images/logo-9379-69940.png" alt="Bún Tươi Nguyễn Bính" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r2" style="--a: 165deg">
+                    <div class="orbit-badge" data-label="Nhị Bình Plastic"><img src="images/nhi-binh-plastic-logo-3632-95410.png" alt="Nhị Bình Plastic" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r2" style="--a: 195deg">
+                    <div class="orbit-badge" data-label="8 Sang BDS Company"><img src="images/logo-8sangbds-7313.png" alt="8 Sang BDS Company" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r2" style="--a: 225deg">
+                    <div class="orbit-badge" data-label="Nam Tri Construction"><img src="images/18805163-6921-6122.png" alt="Nam Tri Construction" /></div>
+                  </div>
+                  <div class="orbit-node orbit-r2" style="--a: 255deg">
+                    <div class="orbit-badge" data-label="ICONS"><img src="images/iconslogo-01-1-5088-66500.png" alt="ICONS" /></div>
                   </div>
                 </div>
               </div>
@@ -1949,106 +1969,22 @@
           </div>
         </section>
 
-        <!-- 9. Banner CTA Mesh Gold đúng nội dung SOTA Group -->
-        <section class="cta-section" id="contact">
-          <div class="container">
-            <div class="cta-box">
-              <div class="cta-copy">
-                <h2>SOTA - GIẢI PHÁP HỖ TRỢ DOANH NGHIỆP VIỆT</h2>
-                <p class="cta-lead">
-                  &quot;SOTA&quot; Viết tắt của
-                  <strong>&quot;State Of The Art - Hiện Đại Nhất&quot;</strong>
-                </p>
-                <ul class="cta-list">
-                  <li>
-                    We believe in getting the biggest bang for the results we
-                    want for our clients. Therefore everything we do has to be
-                    <strong>State Of The Art</strong>.<br />
-                    Chúng tôi tin tưởng vào việc đạt được kết quả tốt nhất mà
-                    chúng tôi mong muốn cho khách hàng của mình. Do đó, mọi thứ
-                    chúng tôi làm đều phải là
-                    <strong>State Of The Art</strong>.
-                  </li>
-                  <li>
-                    SOTA là công ty tiếp thị kỹ thuật số uy tín tại Việt Nam,
-                    với đội ngũ dày dặn kinh nghiệm | cung cấp các dịch vụ
-                    Website Design, SEO, Quảng Cáo, Quản trị, Hosting, Tên miền,
-                    Branding, Tư vấn Thiết kế Định vị Thương hiệu...
-                  </li>
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                class="cta-sota-btn"
-                id="open-contact-modal"
-              >
-                Liên hệ ngay <span aria-hidden="true">›</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Modal Form Tư vấn Miễn phí -->
-        <div
-          class="contact-modal"
-          id="contact-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="contact-modal-title"
-          hidden
-        >
-          <div class="contact-modal-backdrop" id="contact-modal-backdrop"></div>
-          <div class="contact-modal-dialog">
+        <!-- 9. CTA 1 hàng gọn kiểu Dynadot (mở Popup tư vấn) -->
+        <section class="cta-strip" id="contact">
+          <div class="container cta-strip-inner">
+            <p class="cta-strip-text">
+              Bạn cần tư vấn giải pháp phù hợp? Liên hệ ngay đội ngũ<br />
+              chuyên gia tên miền &amp; website SOTA Gia Lai.
+            </p>
             <button
               type="button"
-              class="contact-modal-close"
-              id="close-contact-modal"
-              aria-label="Đóng biểu mẫu"
+              class="btn-cta-dark"
+              id="open-contact-modal"
             >
-              &times;
+              Liên hệ ngay <span aria-hidden="true">&rsaquo;</span>
             </button>
-            <form class="contact-form" id="contact-form" novalidate>
-              <h3 id="contact-modal-title">Đăng ký tư vấn miễn phí</h3>
-              <div class="form-group">
-                <label for="fullName">Họ và tên *</label>
-                <input
-                  type="text"
-                  id="fullName"
-                  placeholder="Nhập họ tên của bạn"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="phone">Số điện thoại / Zalo *</label>
-                <input
-                  type="tel"
-                  id="phone"
-                  placeholder="09xx xxx xxx"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="service">Dịch vụ quan tâm</label>
-                <select id="service">
-                  <option value="website">Thiết kế Website</option>
-                  <option value="domain">Đăng ký Tên miền</option>
-                  <option value="hosting">Thuê Hosting NVMe / Server</option>
-                  <option value="seo">SEO &amp; Chăm sóc Web</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-gold btn-full">
-                Gửi yêu cầu tư vấn
-              </button>
-              <p
-                class="form-status"
-                id="form-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-            </form>
           </div>
-        </div>
+        </section>
       </div>
     </main>
 
@@ -2097,53 +2033,12 @@
               />
             </a>
             <div>
-              <strong>CÔNG TY TNHH CÔNG NGHỆ SOTA GROUP</strong>
+              <strong>THIẾT KẾ WEBSITE GIA LAI — SOTA GROUP</strong>
             </div>
           </div>
         </div>
 
         <div class="footer-grid">
-          <div>
-            <h4>Dịch vụ cốt lõi</h4>
-            <ul>
-              <li><a href="#projects">Thiết kế Website chuẩn SEO</a></li>
-              <li><a href="#domain-pricing">Đăng ký Tên miền chính chủ</a></li>
-              <li><a href="#pricing">Hosting NVMe SSD</a></li>
-              <li>
-                <a href="#services-showcase">Branding &amp; Quảng cáo Google</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4>Thông tin &amp; Quy trình</h4>
-            <ul>
-              <li><a href="#process">Quy trình thiết kế 6 bước</a></li>
-              <li><a href="#why-sota">Năng lực &amp; Đối tác SOTA</a></li>
-              <li><a href="#reviews">Cảm nhận khách hàng</a></li>
-              <li><a href="#contact">Đăng ký tư vấn miễn phí</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4>Hệ thống văn phòng</h4>
-            <ul>
-              <li><strong>MST / GPKD:</strong> 0317108429</li>
-              <li>
-                <strong>Trụ sở TP.HCM:</strong> Tòa nhà T&amp;M Building, 160
-                Đường số 20, P. An Nhơn
-              </li>
-              <li>
-                <strong>VP Chi nhánh:</strong> 02 Trần Bình Trọng, P. Quy Nhơn,
-                Tỉnh Gia Lai
-              </li>
-              <li>
-                <strong>Giờ làm việc:</strong> T2–T6 (08h–17h30) • T7 (08h–12h)
-                • Kỹ thuật 24/7
-              </li>
-            </ul>
-          </div>
-
           <div>
             <h4>Tổng đài hỗ trợ</h4>
             <ul class="footer-hotlines">
@@ -2189,6 +2084,47 @@
               </li>
             </ul>
           </div>
+
+          <div>
+            <h4>Dịch vụ cốt lõi</h4>
+            <ul>
+              <li><a href="#projects">Thiết kế Website chuẩn SEO</a></li>
+              <li><a href="#domain-pricing">Đăng ký Tên miền chính chủ</a></li>
+              <li><a href="#pricing">Hosting NVMe SSD</a></li>
+              <li>
+                <a href="#services-showcase">Branding &amp; Quảng cáo Google</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Thông tin &amp; Quy trình</h4>
+            <ul>
+              <li><a href="#process">Quy trình thiết kế 6 bước</a></li>
+              <li><a href="#why-sota">Năng lực &amp; Đối tác SOTA</a></li>
+              <li><a href="#reviews">Cảm nhận khách hàng</a></li>
+              <li><a href="#contact">Đăng ký tư vấn miễn phí</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Hệ thống văn phòng</h4>
+            <ul>
+              <li><strong>MST / GPKD:</strong> 0317108429</li>
+              <li>
+                <strong>Trụ sở TP.HCM:</strong> Tòa nhà T&amp;M Building, 160
+                Đường số 20, P. An Nhơn
+              </li>
+              <li>
+                <strong>VP Chi nhánh:</strong> 02 Trần Bình Trọng, P. Quy Nhơn,
+                Tỉnh Gia Lai
+              </li>
+              <li>
+                <strong>Giờ làm việc:</strong> T2–T6 (08h–17h30) • T7 (08h–12h)
+                • Kỹ thuật 24/7
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div class="footer-bottom">
@@ -2205,6 +2141,63 @@
         </div>
       </div>
     </footer>
+
+    <div
+      class="contact-modal"
+      id="contact-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+      hidden
+    >
+      <div class="contact-modal-backdrop" id="contact-modal-backdrop"></div>
+      <div class="contact-modal-dialog">
+        <button
+          type="button"
+          class="contact-modal-close"
+          id="close-contact-modal"
+          aria-label="Đóng hộp thoại"
+        >
+          &times;
+        </button>
+        <h3 id="contact-modal-title">Nhận tư vấn &amp; Báo giá miễn phí</h3>
+        <p class="modal-sub">
+          Chuyên viên SOTA Chi nhánh Gia Lai sẽ liên hệ lại trong 15 phút.
+        </p>
+        <form class="contact-form" id="contact-form">
+          <label for="c-name">Họ và tên</label>
+          <input
+            type="text"
+            id="c-name"
+            name="name"
+            placeholder="Nguyễn Văn A"
+            required
+          />
+
+          <label for="c-phone">Số điện thoại / Zalo</label>
+          <input
+            type="tel"
+            id="c-phone"
+            name="phone"
+            placeholder="0939 857 111"
+            required
+          />
+
+          <label for="c-service">Dịch vụ quan tâm</label>
+          <select id="c-service" name="service">
+            <option value="website">Thiết kế Website chuẩn SEO</option>
+            <option value="domain">Đăng ký Tên miền chính chủ</option>
+            <option value="hosting">Hosting NVMe tốc độ cao</option>
+            <option value="branding">Branding &amp; Quảng cáo Google</option>
+          </select>
+
+          <button type="submit" class="btn btn-gold btn-full">
+            Gửi yêu cầu tư vấn
+          </button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
 
     <button
       type="button"

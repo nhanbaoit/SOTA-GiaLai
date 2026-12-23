@@ -95,14 +95,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const domainTooltip = document.getElementById('domain-tooltip');
+  let tooltipTimer = null;
+
+  if (domainInput && domainTooltip) {
+    domainInput.addEventListener('input', () => {
+      domainTooltip.classList.remove('is-visible');
+      clearTimeout(tooltipTimer);
+    });
+  }
+
   if (domainForm && domainInput && domainResult) {
     domainForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = domainInput.value.trim();
       if (!val) {
-        domainResult.textContent = 'Vui lòng nhập tên miền bạn muốn kiểm tra (vd: sotagialai.vn).';
+        domainResult.textContent = '';
+        if (domainTooltip) {
+          domainTooltip.classList.add('is-visible');
+          clearTimeout(tooltipTimer);
+          tooltipTimer = setTimeout(() => domainTooltip.classList.remove('is-visible'), 2600);
+        } else {
+          domainResult.textContent = 'Vui lòng nhập tên miền bạn muốn kiểm tra (vd: sotagialai.vn).';
+        }
+        domainInput.focus();
         return;
       }
+      if (domainTooltip) domainTooltip.classList.remove('is-visible');
       domainResult.textContent = `Tên miền "${val}" sẵn sàng đăng ký tại Sota Gia Lai! Vui lòng để lại SĐT bên dưới để giữ tên miền.`;
     });
   }
@@ -347,21 +366,211 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 10. Click đuôi tên miền trong bảng giá để điền nhanh lên ô tra cứu
+  // 10. Click đuôi tên miền (chip Hero hoặc bảng giá) để điền nhanh lên ô tra cứu
   const domainPricingEl = document.getElementById('domain-pricing');
   const domainInputEl = document.getElementById('domain-input');
   const domainSearchEl = document.getElementById('domain-search');
-  if (domainPricingEl && domainInputEl && domainSearchEl) {
-    domainPricingEl.addEventListener('click', (e) => {
-      const row = e.target.closest('.price-table-2col .table-row');
-      if (!row) return;
-      const tld = row.querySelector('strong')?.textContent.trim().toLowerCase();
-      if (!tld) return;
-      const currentVal = domainInputEl.value.trim().split('.')[0] || 'sotagialai';
-      domainInputEl.value = `${currentVal}${tld}`;
+  function fillDomainWithTld(tld, shouldScroll) {
+    if (!domainInputEl || !tld) return;
+    const currentVal = domainInputEl.value.trim().split('.')[0] || 'sotagialai';
+    domainInputEl.value = `${currentVal}${tld}`;
+    if (shouldScroll && domainSearchEl) {
       domainSearchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setTimeout(() => domainInputEl.focus(), 350);
+    } else {
+      domainInputEl.focus();
+    }
+  }
+  document.querySelectorAll('.spaceship-tld-chip').forEach((chip) => {
+    chip.addEventListener('click', () => fillDomainWithTld(chip.dataset.tld, false));
+  });
+  if (domainInputEl) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      const sampleDomains = [
+        'sotagialai.vn',
+        'thuonghieu.com',
+        'quynhon.com.vn',
+        'doanhnghiep.io.vn',
+      ];
+      let wordIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+      let typeTimer = null;
+
+      const tickTypewriter = () => {
+        if (domainInputEl.value.trim() || document.activeElement === domainInputEl) {
+          typeTimer = setTimeout(tickTypewriter, 400);
+          return;
+        }
+        const word = sampleDomains[wordIdx];
+        if (!isDeleting) {
+          charIdx += 1;
+          domainInputEl.placeholder = `${word.slice(0, charIdx)}|`;
+          if (charIdx === word.length) {
+            isDeleting = true;
+            typeTimer = setTimeout(tickTypewriter, 1600);
+            return;
+          }
+          typeTimer = setTimeout(tickTypewriter, 85);
+        } else {
+          charIdx -= 1;
+          domainInputEl.placeholder = charIdx > 0 ? `${word.slice(0, charIdx)}|` : '|';
+          if (charIdx === 0) {
+            isDeleting = false;
+            wordIdx = (wordIdx + 1) % sampleDomains.length;
+            typeTimer = setTimeout(tickTypewriter, 350);
+            return;
+          }
+          typeTimer = setTimeout(tickTypewriter, 45);
+        }
+      };
+
+      domainInputEl.addEventListener('focus', () => {
+        domainInputEl.placeholder = 'Nhập tên miền của bạn...';
+      });
+      domainInputEl.addEventListener('blur', () => {
+        if (!domainInputEl.value.trim()) {
+          clearTimeout(typeTimer);
+          charIdx = 0;
+          isDeleting = false;
+          tickTypewriter();
+        }
+      });
+
+      tickTypewriter();
+    }
+  }
+  if (domainPricingEl && domainInputEl && domainSearchEl) {
+    domainPricingEl.addEventListener('click', (e) => {
+      const featBtn = e.target.closest('.domain-feat-btn');
+      if (featBtn) {
+        fillDomainWithTld(featBtn.dataset.tld, true);
+        return;
+      }
+      const row = e.target.closest('#domain-full-tbody tr');
+      if (row) {
+        const tld = row.dataset.tld;
+        fillDomainWithTld(tld, true);
+      }
     });
+  }
+
+  // 10B. Bảng giá chi tiết 41 đuôi tên miền (Việt Nam & Quốc tế từ sotagroup.vn)
+  const toggleAllDomainsBtn = document.getElementById('toggle-all-domains');
+  const collapseAllDomainsBtn = document.getElementById('collapse-all-domains');
+  const domainFullPanel = document.getElementById('domain-full-panel');
+  const domainFullTbody = document.getElementById('domain-full-tbody');
+  const tldSearchInput = document.getElementById('tld-search-input');
+  const domainGroupBtns = document.querySelectorAll('.domain-group-btn');
+
+  if (domainFullPanel && domainFullTbody) {
+    const DOMAIN_FULL_PRICES = [
+      { tld: '.VN', init: '825.000đ', renew: '480.000đ', group: 'vn' },
+      { tld: '.COM.VN', init: '695.000đ', renew: '360.000đ', group: 'vn' },
+      { tld: '.NET.VN', init: '695.000đ', renew: '360.000đ', group: 'vn' },
+      { tld: '.EDU.VN', init: '400.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.INFO.VN', init: '400.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.GOV.VN', init: '400.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.PRO.VN', init: '400.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.AP.VN', init: '60.000đ', renew: 'Liên hệ', group: 'vn' },
+      { tld: '.ON.VN', init: '400.000đ', renew: '400.000đ', group: 'vn' },
+      { tld: '.AD.VN', init: '200.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.BIZ.VN', init: '445.000đ', renew: '355.000đ', group: 'vn' },
+      { tld: '.NAME.VN', init: '400.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.HEALTH.VN', init: '200.000đ', renew: '200.000đ', group: 'vn' },
+      { tld: '.COM', init: '448.200đ', renew: '448.200đ', group: 'intl' },
+      { tld: '.NET', init: '490.000đ', renew: '490.000đ', group: 'intl' },
+      { tld: '.ORG', init: '385.000đ', renew: '385.000đ', group: 'intl' },
+      { tld: '.EU', init: '368.000đ', renew: '368.000đ', group: 'intl' },
+      { tld: '.US', init: '259.000đ', renew: '259.000đ', group: 'intl' },
+      { tld: '.BIZ', init: '429.000đ', renew: '429.000đ', group: 'intl' },
+      { tld: '.ASIA', init: '439.000đ', renew: '439.000đ', group: 'intl' },
+      { tld: '.CC', init: '300.000đ', renew: '300.000đ', group: 'intl' },
+      { tld: '.INFO', init: '695.000đ', renew: '695.000đ', group: 'intl' },
+      { tld: '.NAME', init: '320.000đ', renew: '320.000đ', group: 'intl' },
+      { tld: '.PRO', init: '750.000đ', renew: '750.000đ', group: 'intl' },
+      { tld: '.ME', init: '750.000đ', renew: '750.000đ', group: 'intl' },
+      { tld: '.TEL', init: '430.000đ', renew: '430.000đ', group: 'intl' },
+      { tld: '.WS', init: '904.000đ', renew: '904.000đ', group: 'intl' },
+      { tld: '.TOP', init: '250.000đ', renew: '250.000đ', group: 'intl' },
+      { tld: '.TV', init: '829.000đ', renew: '829.000đ', group: 'intl' },
+      { tld: '.ARCHI', init: '829.000đ', renew: '2.993.000đ', group: 'intl' },
+      { tld: '.MOBI', init: '1.088.000đ', renew: '1.088.000đ', group: 'intl' },
+      { tld: '.BZ', init: '849.000đ', renew: '849.000đ', group: 'intl' },
+      { tld: '.IN', init: '619.000đ', renew: '619.000đ', group: 'intl' },
+      { tld: '.CO.UK', init: '300.000đ', renew: '300.000đ', group: 'intl' },
+      { tld: '.CO', init: '770.000đ', renew: '770.000đ', group: 'intl' },
+      { tld: '.XYZ', init: '459.000đ', renew: '459.000đ', group: 'intl' },
+      { tld: '.TECH', init: '1.440.000đ', renew: '1.440.000đ', group: 'intl' },
+      { tld: '.DEV', init: '490.000đ', renew: '490.000đ', group: 'intl' },
+      { tld: '.HOST', init: '2.434.000đ', renew: '2.434.000đ', group: 'intl' },
+      { tld: '.PRESS', init: '1.857.000đ', renew: '1.857.000đ', group: 'intl' },
+      { tld: '.APP', init: '490.000đ', renew: '490.000đ', group: 'intl' },
+    ];
+
+    let activeGroup = 'all';
+
+    const renderFullDomains = () => {
+      const q = (tldSearchInput?.value || '').trim().toLowerCase();
+      const rows = DOMAIN_FULL_PRICES.filter((item) => {
+        const matchGroup = activeGroup === 'all' || item.group === activeGroup;
+        const matchQuery = !q || item.tld.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+      if (!rows.length) {
+        domainFullTbody.innerHTML =
+          '<tr><td colspan="4" style="text-align:center;color:#6b7280;padding:24px;">Không tìm thấy đuôi tên miền phù hợp.</td></tr>';
+        return;
+      }
+      domainFullTbody.innerHTML = rows
+        .map(
+          (item) =>
+            `<tr data-tld="${item.tld.toLowerCase()}"><td><strong>${item.tld}</strong></td><td>${item.init}</td><td>${item.renew}</td><td><span class="domain-transfer-free">Miễn phí</span></td></tr>`
+        )
+        .join('');
+    };
+
+    const setPanelOpen = (open) => {
+      domainFullPanel.hidden = !open;
+      if (toggleAllDomainsBtn) {
+        toggleAllDomainsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleAllDomainsBtn.textContent = open
+          ? 'Thu gọn bảng giá tên miền ↑'
+          : 'Xem tất cả bảng giá tên miền (41 đuôi) ↓';
+      }
+      if (open) {
+        renderFullDomains();
+        domainFullPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    if (!domainFullPanel.hidden) {
+      renderFullDomains();
+    }
+    if (toggleAllDomainsBtn) {
+      toggleAllDomainsBtn.addEventListener('click', () => setPanelOpen(domainFullPanel.hidden));
+    }
+    if (collapseAllDomainsBtn) {
+      collapseAllDomainsBtn.addEventListener('click', () => {
+        setPanelOpen(false);
+        domainPricingEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    domainGroupBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGroup = btn.dataset.group || 'all';
+        domainGroupBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderFullDomains();
+      });
+    });
+    if (tldSearchInput) {
+      tldSearchInput.addEventListener('input', renderFullDomains);
+    }
   }
 
   // 11. Sticky Floating Pill Sub-Nav + Sliding Black Pill (Hostinger style)
