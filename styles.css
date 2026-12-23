@@ -3095,12 +3095,13 @@ select:focus-visible {
 }
 .footer-bg-waves {
   position: absolute;
-  inset: auto 0 0 0;
-  height: 230px;
+  inset: auto 0 -10px 0;
+  height: 240px;
   z-index: 1;
   pointer-events: none;
   display: block;
   overflow: hidden;
+  background: linear-gradient(to top, #1b1710 0 16px, transparent 16px);
 }
 .footer-bg-waves svg {
   width: 100%;
