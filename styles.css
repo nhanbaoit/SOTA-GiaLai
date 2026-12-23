@@ -1049,7 +1049,11 @@ select:focus-visible {
 /* Bảng giá chi tiết 41 đuôi tên miền */
 .domain-page-hero {
   background:
-    radial-gradient(640px 280px at 50% 0%, rgba(236, 209, 131, 0.25), transparent 72%),
+    radial-gradient(
+      640px 280px at 50% 0%,
+      rgba(236, 209, 131, 0.25),
+      transparent 72%
+    ),
     var(--cream-bg);
   padding: 36px 0 38px;
   border-bottom: 1px solid #e7e0d0;
@@ -1197,7 +1201,9 @@ select:focus-visible {
   font-weight: 600;
   color: #4b5563;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 .domain-group-btn.is-active {
   background: var(--gold-grad);
@@ -1278,24 +1284,24 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
   .section-domain-full {
-  background: var(--cream-bg);
-  border-top: 1px solid #ece5d5;
-  border-bottom: 1px solid #ece5d5;
-  scroll-margin-top: 176px;
-}
-.domain-full-table-wrap {
-  max-height: 440px;
-  overflow-y: auto;
-  border: 1px solid #eee7d6;
-  border-radius: 12px;
-}
-.domain-full-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: #faf4e4;
-}
-.domain-full-panel {
+    background: var(--cream-bg);
+    border-top: 1px solid #ece5d5;
+    border-bottom: 1px solid #ece5d5;
+    scroll-margin-top: 176px;
+  }
+  .domain-full-table-wrap {
+    max-height: 440px;
+    overflow-y: auto;
+    border: 1px solid #eee7d6;
+    border-radius: 12px;
+  }
+  .domain-full-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #faf4e4;
+  }
+  .domain-full-panel {
     padding: 18px 14px;
   }
 }
@@ -1793,7 +1799,11 @@ select:focus-visible {
 /* 5B. Dịch vụ Mở rộng (Bento Grid 2x2 bất đối xứng trên nền trắng sáng) */
 .section-svc-bento {
   background:
-    radial-gradient(640px 320px at 50% 56%, rgba(236, 209, 131, 0.2), transparent 72%),
+    radial-gradient(
+      640px 320px at 50% 56%,
+      rgba(236, 209, 131, 0.2),
+      transparent 72%
+    ),
     var(--light);
   color: var(--text);
   padding-top: 44px;
@@ -1802,8 +1812,7 @@ select:focus-visible {
   max-width: 860px;
 }
 .svc-bento-grid {
-  max-width: 1020px;
-  margin: 0 auto;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 22px;
@@ -1853,7 +1862,9 @@ select:focus-visible {
   align-items: center;
   justify-content: center;
   box-shadow: 0 8px 20px rgba(20, 18, 12, 0.05);
-  transition: transform 0.22s ease, border-color 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease;
 }
 .svc-bento-card:hover .bento-icon-stage {
   transform: translateY(-2px);
@@ -1878,7 +1889,9 @@ select:focus-visible {
   font-size: 13.5px;
   font-weight: 700;
   color: var(--gold-text);
-  transition: gap 0.2s ease, color 0.2s ease;
+  transition:
+    gap 0.2s ease,
+    color 0.2s ease;
 }
 .svc-bento-link:hover {
   gap: 10px;
@@ -1907,6 +1920,7 @@ select:focus-visible {
 }
 .morph-step {
   position: relative;
+  overflow: hidden;
   flex: 1 1 0;
   min-width: 0;
   height: 275px;
@@ -1952,9 +1966,33 @@ select:focus-visible {
   box-shadow: 0 20px 44px rgba(161, 127, 62, 0.24);
 }
 .morph-step-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+.morph-bg-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--gold-light);
+  opacity: 0.16;
+  transition:
+    opacity 0.45s ease,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+.morph-bg-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.morph-step.is-active .morph-bg-art {
+  color: #4a3610;
+  opacity: 0.3;
+  transform: scale(1.03);
 }
 .morph-num {
   font-size: 13px;
@@ -1978,6 +2016,8 @@ select:focus-visible {
   font-size: 21px;
 }
 .morph-step-body {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -2291,8 +2331,8 @@ select:focus-visible {
   width: 66px;
   height: 66px;
   z-index: 4;
-  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--r)))
-    rotate(calc(-1 * var(--a)));
+  transform: translate(-50%, -50%) rotate(var(--a))
+    translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
 }
 .orbit-node.orbit-r2 {
   --r: var(--r2);
@@ -2747,12 +2787,7 @@ select:focus-visible {
 /* 9. CTA Mesh Gold Banner (Centered Modern) & Contact Modal */
 /* 9. CTA Strip gọn 1 hàng kiểu Dynadot & Contact Modal */
 .cta-strip {
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%,
-    #fcf5e1 50%,
-    #ffffff 100%
-  );
+  background: linear-gradient(90deg, #ffffff 0%, #fcf5e1 50%, #ffffff 100%);
   border-top: 1px solid #f0eadc;
   padding: 36px 0;
 }
@@ -3061,10 +3096,11 @@ select:focus-visible {
 .footer-bg-waves {
   position: absolute;
   inset: auto 0 0 0;
-  height: 310px;
+  height: 230px;
   z-index: 1;
   pointer-events: none;
   display: block;
+  overflow: hidden;
 }
 .footer-bg-waves svg {
   width: 100%;
@@ -3073,11 +3109,54 @@ select:focus-visible {
 }
 .footer-svg-word {
   font-family: var(--font-primary);
-  font-size: 270px;
+  font-size: 190px;
   font-weight: 900;
   letter-spacing: 14px;
   fill: rgba(255, 255, 255, 0.94);
   user-select: none;
+  translate: 0 var(--py, 0px);
+  will-change: translate;
+}
+.footer-wave {
+  transform-box: view-box;
+  transform-origin: center bottom;
+  translate: 0 var(--py, 0px);
+  will-change: transform, translate;
+}
+@keyframes footer-wave-a {
+  0% {
+    transform: scale(1.12, 1.04) translate(-34px, 6px);
+  }
+  100% {
+    transform: scale(1.12, 1.08) translate(34px, -7px);
+  }
+}
+@keyframes footer-wave-b {
+  0% {
+    transform: scale(1.12, 1.04) translate(30px, -6px);
+  }
+  100% {
+    transform: scale(1.12, 1.08) translate(-30px, 7px);
+  }
+}
+.footer-wave--1 {
+  animation: footer-wave-a 8s ease-in-out infinite alternate;
+}
+.footer-wave--2 {
+  animation: footer-wave-b 6.5s ease-in-out infinite alternate;
+}
+.footer-wave--3 {
+  animation: footer-wave-a 7.5s ease-in-out infinite alternate;
+}
+.footer-wave--4 {
+  animation: footer-wave-b 9.5s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wave,
+  .footer-svg-word {
+    animation: none;
+    translate: none;
+  }
 }
 
 .footer-top-bar {
@@ -3594,7 +3673,11 @@ select:focus-visible {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(760px 360px at 50% 0%, rgba(236, 209, 131, 0.36), transparent 72%),
+    radial-gradient(
+      760px 360px at 50% 0%,
+      rgba(236, 209, 131, 0.36),
+      transparent 72%
+    ),
     linear-gradient(180deg, #fcf6e5 0%, #faf3df 62%, #f7edd3 100%);
   color: var(--text);
   padding: 40px 0 46px;
@@ -3718,7 +3801,9 @@ select:focus-visible {
     transparent 100%
   );
   margin: 0 auto 24px;
-  transition: height 0.2s ease, background 0.2s ease;
+  transition:
+    height 0.2s ease,
+    background 0.2s ease;
 }
 .spaceship-giant-input:focus + .spaceship-input-line {
   height: 2px;

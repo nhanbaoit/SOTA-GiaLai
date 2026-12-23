@@ -1,3 +1,10 @@
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+if (!window.location.hash) {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Off-Canvas Drawer + Drill-Down Submenu
   const menuToggle = document.getElementById('menu-toggle');
@@ -656,17 +663,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealGroups = [
     '.section-center',
-    '.svc-left',
     '.stats-banner-head',
     '.logos-head',
-    '.domain-block',
+    '.orbit-header',
+    '.orbit-stage',
+    '.domain-feat-card',
+    '.domain-full-panel',
     '.project-card',
-    '.pricing-card',
-    '.svc-card',
+    '.tier-card',
+    '.svc-bento-card',
     '.process-morph-grid',
     '.stat-col',
-    '.team-photo-card',
-    '.cta-box',
+    '.sota-gallery-card',
+    '.reviews-wall',
+    '.cta-strip',
   ];
   const revealTargets = Array.from(document.querySelectorAll(revealGroups.join(',')));
 
@@ -698,5 +708,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
       revealTargets.forEach((el) => revealObs.observe(el));
     }
+  }
+
+  // Footer Scroll Parallax (4 layered waves + SOTA wordmark depth)
+  const siteFooter = document.getElementById('site-footer');
+  if (siteFooter && !prefersReducedMotion) {
+    const wave1 = siteFooter.querySelector('.footer-wave--1');
+    const wave2 = siteFooter.querySelector('.footer-wave--2');
+    const wave3 = siteFooter.querySelector('.footer-wave--3');
+    const wordmark = siteFooter.querySelector('.footer-svg-word');
+    let parallaxTicking = false;
+
+    function updateFooterParallax() {
+      parallaxTicking = false;
+      const rect = siteFooter.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      if (rect.top >= vh || rect.bottom <= 0) return;
+
+      // progress: 0 khi footer mới chạm đáy màn hình -> 1 khi cuộn hết xuống đáy trang
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (rect.height + 40)));
+      const offset = 1 - progress;
+
+      if (wave1) wave1.style.setProperty('--py', `${(offset * 46).toFixed(1)}px`);
+      if (wordmark) wordmark.style.setProperty('--py', `${(offset * 78).toFixed(1)}px`);
+      if (wave2) wave2.style.setProperty('--py', `${(offset * 24).toFixed(1)}px`);
+      if (wave3) wave3.style.setProperty('--py', `${(offset * 10).toFixed(1)}px`);
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!parallaxTicking) {
+          parallaxTicking = true;
+          requestAnimationFrame(updateFooterParallax);
+        }
+      },
+      { passive: true }
+    );
+    updateFooterParallax();
   }
 });
