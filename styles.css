@@ -2333,6 +2333,7 @@ select:focus-visible {
 /* 6. Quy trình 6 bước dạng Split Interactive (1 ảnh lớn Sticky trái + 6 bước phải) */
 #process.section-cream {
   background: var(--light);
+  overflow: visible;
 }
 .process-split {
   display: grid;
@@ -2343,7 +2344,7 @@ select:focus-visible {
 }
 .process-stage {
   position: sticky;
-  top: 108px;
+  top: 156px;
   border-radius: 22px;
   overflow: hidden;
   background: #03122b;
@@ -2352,7 +2353,7 @@ select:focus-visible {
 }
 .process-stage-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   background: #020b1c;
   overflow: hidden;
 }
