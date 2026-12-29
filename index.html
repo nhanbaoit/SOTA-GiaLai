@@ -87,7 +87,7 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=40" />
+    <link rel="stylesheet" href="styles.css?v=51" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
@@ -1639,7 +1639,7 @@
           </div>
         </section>
 
-        <!-- 6. Quy trình thiết kế 6 bước dạng Hover Morph Panels -->
+        <!-- 6. Quy trình thiết kế 6 bước dạng Split Interactive -->
         <section class="section section-cream" id="process">
           <div class="container">
             <div class="section-center">
@@ -1650,167 +1650,278 @@
               </p>
             </div>
 
-            <div class="process-media-grid" id="process-list">
-              <article class="process-media-item">
-                <div class="process-circle" aria-hidden="true">
-                  <span class="process-circle-num">01</span>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-                    <rect x="9" y="3" width="6" height="4" rx="1" />
-                    <path d="m9 14 2 2 4-4" />
-                  </svg>
+            <div class="process-split" id="process-split">
+              <div class="process-stage">
+                <div class="process-stage-media" id="process-stage-media">
+                  <img
+                    class="process-stage-slide is-active"
+                    src="images/sota-team-2.jpg"
+                    alt="Bước 01: Khám phá yêu cầu và tư vấn giải pháp cùng doanh nghiệp"
+                    loading="lazy"
+                  />
+                  <img
+                    class="process-stage-slide"
+                    src="images/process-concept.jpg"
+                    alt="Bước 02: Thiết kế wireframe và giao diện UI/UX theo nhận diện thương hiệu"
+                    loading="lazy"
+                  />
+                  <img
+                    class="process-stage-slide"
+                    src="images/process-dev.jpg"
+                    alt="Bước 03: Lập trình Front-end, Back-end chuẩn SEO và cấu hình hệ thống"
+                    loading="lazy"
+                  />
+                  <img
+                    class="process-stage-slide"
+                    src="images/process-qa.jpg"
+                    alt="Bước 04: Kiểm thử tốc độ và hiển thị đa thiết bị Desktop, Tablet, Mobile"
+                    loading="lazy"
+                  />
+                  <img
+                    class="process-stage-slide"
+                    src="images/sota-activity-1.jpg"
+                    alt="Bước 05: Bàn giao hệ thống, đào tạo quản trị và nghiệm thu dự án"
+                    loading="lazy"
+                  />
+                  <img
+                    class="process-stage-slide"
+                    src="images/sota-team-1.jpg"
+                    alt="Bước 06: Đồng hành bảo trì ổn định 24/7 và mở rộng tính năng lâu dài"
+                    loading="lazy"
+                  />
+
+                  <div class="process-stage-topbar">
+                    <span class="process-stage-tag" id="process-stage-tag"
+                      >Tư vấn &amp; Đề xuất</span
+                    >
+                  </div>
                 </div>
-                <div class="process-media-body">
-                  <h3>Khám phá &amp; Ký kết</h3>
-                  <p>
+
+                <div class="process-stage-footer">
+                  <h3 id="process-stage-title">Khám phá &amp; Ký kết</h3>
+                  <p id="process-stage-desc">
                     Tiếp nhận yêu cầu, khảo sát mục tiêu kinh doanh và tư vấn
                     giải pháp thiết kế website phù hợp trước khi ký kết hợp
                     đồng triển khai.
                   </p>
                 </div>
-              </article>
+              </div>
 
-              <article class="process-media-item">
-                <div class="process-circle" aria-hidden="true">
-                  <span class="process-circle-num">02</span>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                    <path d="M3 9h18M9 9v11" />
-                    <circle cx="15" cy="14.5" r="2.2" />
-                  </svg>
-                </div>
-                <div class="process-media-body">
-                  <h3>Thiết kế Concept</h3>
-                  <p>
-                    Lên wireframe và giao diện UI/UX theo nhận diện thương
-                    hiệu, sau đó trình bày trực tiếp trước doanh nghiệp để thống
-                    nhất concept.
-                  </p>
-                </div>
-              </article>
+              <div
+                class="process-steps-nav"
+                id="process-steps-nav"
+                role="tablist"
+                aria-label="Chi tiết 6 bước thiết kế website"
+              >
+                <article
+                  class="process-step-card is-active"
+                  data-process-step="0"
+                  data-step-tag="Tư vấn & Đề xuất"
+                  role="tab"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  <span class="process-step-num">01</span>
+                  <div class="process-step-body">
+                    <h3>Khám phá &amp; Ký kết</h3>
+                    <p>
+                      Tiếp nhận yêu cầu, khảo sát mục tiêu kinh doanh và tư vấn
+                      giải pháp thiết kế website phù hợp trước khi ký kết hợp
+                      đồng triển khai.
+                    </p>
+                  </div>
+                  <span class="process-step-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
+                      />
+                      <rect x="9" y="3" width="6" height="4" rx="1" />
+                      <path d="m9 14 2 2 4-4" />
+                    </svg>
+                  </span>
+                </article>
 
-              <article class="process-media-item">
-                <div class="process-circle" aria-hidden="true">
-                  <span class="process-circle-num">03</span>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="16 18 22 12 16 6" />
-                    <polyline points="8 6 2 12 8 18" />
-                    <line x1="14" y1="4" x2="10" y2="20" />
-                  </svg>
-                </div>
-                <div class="process-media-body">
-                  <h3>Phát triển Front - Back End</h3>
-                  <p>
-                    Tiến hành lập trình website chuẩn SEO, hoàn thiện đầy đủ
-                    các chức năng, hệ thống cơ sở dữ liệu và cấu hình server.
-                  </p>
-                </div>
-              </article>
+                <article
+                  class="process-step-card"
+                  data-process-step="1"
+                  data-step-tag="Wireframe & UI/UX"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="0"
+                >
+                  <span class="process-step-num">02</span>
+                  <div class="process-step-body">
+                    <h3>Thiết kế Concept</h3>
+                    <p>
+                      Lên wireframe và giao diện UI/UX theo nhận diện thương
+                      hiệu, sau đó trình bày trực tiếp trước doanh nghiệp để
+                      thống nhất concept.
+                    </p>
+                  </div>
+                  <span class="process-step-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <path d="M3 9h18M9 9v11" />
+                      <circle cx="15" cy="14.5" r="2.2" />
+                    </svg>
+                  </span>
+                </article>
 
-              <article class="process-media-item">
-                <div class="process-circle" aria-hidden="true">
-                  <span class="process-circle-num">04</span>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                </div>
-                <div class="process-media-body">
-                  <h3>Kiểm thử toàn diện</h3>
-                  <p>
-                    Liên tục thử nghiệm tốc độ, hiển thị đa thiết bị và điều
-                    chỉnh chi tiết để đảm bảo website đạt chất lượng cao nhất.
-                  </p>
-                </div>
-              </article>
+                <article
+                  class="process-step-card"
+                  data-process-step="2"
+                  data-step-tag="Lập trình chuẩn SEO"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="0"
+                >
+                  <span class="process-step-num">03</span>
+                  <div class="process-step-body">
+                    <h3>Phát triển Front - Back End</h3>
+                    <p>
+                      Tiến hành lập trình website chuẩn SEO, hoàn thiện đầy đủ
+                      các chức năng, hệ thống cơ sở dữ liệu và cấu hình server.
+                    </p>
+                  </div>
+                  <span class="process-step-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                      <line x1="14" y1="4" x2="10" y2="20" />
+                    </svg>
+                  </span>
+                </article>
 
-              <article class="process-media-item">
-                <div class="process-circle" aria-hidden="true">
-                  <span class="process-circle-num">05</span>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M22 2 11 13" />
-                    <path d="m22 2-7 20-4-9-9-4Z" />
-                  </svg>
-                </div>
-                <div class="process-media-body">
-                  <h3>Bàn giao &amp; Nghiệm thu</h3>
-                  <p>
-                    Xuất bản website trên môi trường thực, đào tạo đội ngũ quản
-                    trị khai thác hiệu quả trước khi tiến hành nghiệm thu dự án.
-                  </p>
-                </div>
-              </article>
+                <article
+                  class="process-step-card"
+                  data-process-step="3"
+                  data-step-tag="Test đa thiết bị & Tốc độ"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="0"
+                >
+                  <span class="process-step-num">04</span>
+                  <div class="process-step-body">
+                    <h3>Kiểm thử toàn diện</h3>
+                    <p>
+                      Liên tục thử nghiệm tốc độ, hiển thị đa thiết bị và điều
+                      chỉnh chi tiết để đảm bảo website đạt chất lượng cao
+                      nhất.
+                    </p>
+                  </div>
+                  <span class="process-step-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+                      />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                </article>
 
-              <article class="process-media-item">
-                <div class="process-circle" aria-hidden="true">
-                  <span class="process-circle-num">06</span>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                    <polyline points="16 7 22 7 22 13" />
-                  </svg>
-                </div>
-                <div class="process-media-body">
-                  <h3>Duy trì &amp; Mở rộng</h3>
-                  <p>
-                    Đồng hành bảo trì giúp website hoạt động ổn định 24/7 và
-                    phát triển thêm tính năng mới khi doanh nghiệp mở rộng.
-                  </p>
-                </div>
-              </article>
+                <article
+                  class="process-step-card"
+                  data-process-step="4"
+                  data-step-tag="Nghiệm thu & Hướng dẫn"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="0"
+                >
+                  <span class="process-step-num">05</span>
+                  <div class="process-step-body">
+                    <h3>Bàn giao &amp; Nghiệm thu</h3>
+                    <p>
+                      Xuất bản website trên môi trường thực, đào tạo đội ngũ
+                      quản trị khai thác hiệu quả trước khi tiến hành nghiệm thu
+                      dự án.
+                    </p>
+                  </div>
+                  <span class="process-step-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M22 2 11 13" />
+                      <path d="m22 2-7 20-4-9-9-4Z" />
+                    </svg>
+                  </span>
+                </article>
+
+                <article
+                  class="process-step-card"
+                  data-process-step="5"
+                  data-step-tag="Bảo trì & Nâng cấp 24/7"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="0"
+                >
+                  <span class="process-step-num">06</span>
+                  <div class="process-step-body">
+                    <h3>Duy trì &amp; Mở rộng</h3>
+                    <p>
+                      Đồng hành bảo trì giúp website hoạt động ổn định 24/7 và
+                      phát triển thêm tính năng mới khi doanh nghiệp mở rộng.
+                    </p>
+                  </div>
+                  <span class="process-step-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                  </span>
+                </article>
+              </div>
             </div>
           </div>
         </section>
@@ -1822,16 +1933,29 @@
           aria-label="Thành tựu Sota Group"
         >
           <div class="stats-bg-collage" aria-hidden="true">
-            <img src="images/project-1.jpg" alt="" loading="lazy" />
-            <img src="images/project-2.jpg" alt="" loading="lazy" />
-            <img src="images/project-3.jpg" alt="" loading="lazy" />
-            <img src="images/project-4.jpg" alt="" loading="lazy" />
-            <img src="images/project-5.jpg" alt="" loading="lazy" />
-            <img src="images/project-6.jpg" alt="" loading="lazy" />
+            <img src="images/sota-team-1.jpg" alt="" loading="lazy" />
+            <img src="images/sota-activity-4.jpg" alt="" loading="lazy" />
+            <img src="images/sota-activity-2.jpg" alt="" loading="lazy" />
+            <img src="images/sota-activity-1.jpg" alt="" loading="lazy" />
+            <img src="images/sota-team-2.jpg" alt="" loading="lazy" />
+            <img src="images/sota-team-1.jpg" alt="" loading="lazy" />
           </div>
 
           <svg
             class="stats-corner-waves"
+            viewBox="0 0 420 260"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M-30,40 C90,10 150,150 280,100" />
+            <path d="M-30,62 C100,32 165,168 300,114" />
+            <path d="M-30,84 C110,54 180,186 320,128" />
+            <path d="M-30,106 C120,76 195,204 340,142" />
+            <path d="M-30,128 C130,98 210,222 360,156" />
+          </svg>
+
+          <svg
+            class="stats-corner-waves stats-corner-waves--br"
             viewBox="0 0 420 260"
             fill="none"
             aria-hidden="true"
@@ -1924,6 +2048,173 @@
                 <span class="stat-script">Hiện diện tại</span>
                 <strong class="count-num">02</strong>
                 <span class="stat-desc">Trụ sở TP.HCM &amp; Gia Lai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-photo-bento">
+            <div class="stats-bento-marquee" id="stats-bento-marquee">
+              <div class="stats-bento-track">
+                <div class="stats-bento-set">
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--col1"
+                    data-lb-index="0"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global"
+                  >
+                    <img
+                      src="images/sota-team-1.jpg"
+                      alt="Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--c2r1"
+                    data-lb-index="1"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Ký kết hợp tác MOU cùng Đại học HUFLIT"
+                  >
+                    <img
+                      src="images/sota-activity-1.jpg"
+                      alt="Ký kết hợp tác MOU cùng Đại học HUFLIT"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--c2r2"
+                    data-lb-index="2"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Tư vấn kết nối chuyển đổi số cùng doanh nghiệp"
+                  >
+                    <img
+                      src="images/sota-team-2.jpg"
+                      alt="Tư vấn &amp; kết nối chuyển đổi số cùng doanh nghiệp"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--col3"
+                    data-lb-index="3"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Chương trình thúc đẩy chuyển đổi số doanh nghiệp TP.HCM"
+                  >
+                    <img
+                      src="images/sota-activity-4.jpg"
+                      alt="Chương trình thúc đẩy chuyển đổi số doanh nghiệp TP.HCM"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--c4r1"
+                    data-lb-index="4"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Sota Group đồng hành đào tạo cùng FPT Polytechnic"
+                  >
+                    <img
+                      src="images/sota-activity-2.jpg"
+                      alt="Sota Group đồng hành đào tạo cùng FPT Polytechnic"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--c4r2"
+                    data-lb-index="0"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global"
+                  >
+                    <img
+                      src="images/sota-team-1.jpg"
+                      alt="Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--c5r1"
+                    data-lb-index="2"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Tư vấn kết nối chuyển đổi số cùng doanh nghiệp"
+                  >
+                    <img
+                      src="images/sota-team-2.jpg"
+                      alt="Tư vấn &amp; kết nối chuyển đổi số cùng doanh nghiệp"
+                      loading="lazy"
+                    />
+                  </figure>
+                  <figure
+                    class="stats-bento-tile stats-bento-tile--c5r2"
+                    data-lb-index="1"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Xem ảnh Ký kết hợp tác MOU cùng Đại học HUFLIT"
+                  >
+                    <img
+                      src="images/sota-activity-1.jpg"
+                      alt="Ký kết hợp tác MOU cùng Đại học HUFLIT"
+                      loading="lazy"
+                    />
+                  </figure>
+                </div>
+
+                <div class="stats-bento-set" aria-hidden="true">
+                  <figure class="stats-bento-tile stats-bento-tile--col1" data-lb-index="0">
+                    <img src="images/sota-team-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c2r1" data-lb-index="1">
+                    <img src="images/sota-activity-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c2r2" data-lb-index="2">
+                    <img src="images/sota-team-2.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--col3" data-lb-index="3">
+                    <img src="images/sota-activity-4.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c4r1" data-lb-index="4">
+                    <img src="images/sota-activity-2.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c4r2" data-lb-index="0">
+                    <img src="images/sota-team-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c5r1" data-lb-index="2">
+                    <img src="images/sota-team-2.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c5r2" data-lb-index="1">
+                    <img src="images/sota-activity-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                </div>
+
+                <div class="stats-bento-set" aria-hidden="true">
+                  <figure class="stats-bento-tile stats-bento-tile--col1" data-lb-index="0">
+                    <img src="images/sota-team-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c2r1" data-lb-index="1">
+                    <img src="images/sota-activity-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c2r2" data-lb-index="2">
+                    <img src="images/sota-team-2.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--col3" data-lb-index="3">
+                    <img src="images/sota-activity-4.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c4r1" data-lb-index="4">
+                    <img src="images/sota-activity-2.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c4r2" data-lb-index="0">
+                    <img src="images/sota-team-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c5r1" data-lb-index="2">
+                    <img src="images/sota-team-2.jpg" alt="" loading="lazy" />
+                  </figure>
+                  <figure class="stats-bento-tile stats-bento-tile--c5r2" data-lb-index="1">
+                    <img src="images/sota-activity-1.jpg" alt="" loading="lazy" />
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
@@ -2177,14 +2468,24 @@
               </div>
             </div>
 
-            <div class="logos-head logos-head--sub">
-              <h2 class="logos-title">
-                Hoạt động &amp; đội ngũ <span class="text-gold">SOTA</span>
+            <div class="sota-gallery-head">
+              <h2 class="sota-gallery-title">
+                <span class="text-gold">CÁC HOẠT ĐỘNG THỰC TẾ</span><br />
+                <span>CỦA ĐỘI NGŨ SOTA GROUP</span>
               </h2>
-              <span class="logos-note">Hình ảnh thực tế từ Sota Group</span>
+              <p>
+                Từ ký kết hợp tác đào tạo nhân lực công nghệ đến đồng hành chuyển
+                đổi số cùng hàng nghìn doanh nghiệp.
+              </p>
             </div>
             <div class="sota-gallery-grid">
-              <figure class="sota-gallery-card">
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="2"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Tư vấn và kết nối doanh nghiệp"
+              >
                 <div class="sota-gallery-thumb">
                   <img
                     src="images/sota-team-2.jpg"
@@ -2194,7 +2495,13 @@
                 </div>
                 <figcaption>Tư vấn &amp; kết nối doanh nghiệp</figcaption>
               </figure>
-              <figure class="sota-gallery-card">
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="1"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Ký kết hợp tác MOU cùng HUFLIT"
+              >
                 <div class="sota-gallery-thumb">
                   <img
                     src="images/sota-activity-1.jpg"
@@ -2204,7 +2511,13 @@
                 </div>
                 <figcaption>Ký kết hợp tác MOU cùng HUFLIT</figcaption>
               </figure>
-              <figure class="sota-gallery-card">
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="4"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Đồng hành đào tạo cùng FPT Polytechnic"
+              >
                 <div class="sota-gallery-thumb">
                   <img
                     src="images/sota-activity-2.jpg"
@@ -2214,7 +2527,63 @@
                 </div>
                 <figcaption>Đồng hành đào tạo cùng FPT Polytechnic</figcaption>
               </figure>
-              <figure class="sota-gallery-card">
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="3"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Chương trình thúc đẩy chuyển đổi số cho Doanh nghiệp"
+              >
+                <div class="sota-gallery-thumb">
+                  <img
+                    src="images/sota-activity-4.jpg"
+                    alt="Sota Group đồng hành chương trình thúc đẩy chuyển đổi số doanh nghiệp"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  Chương trình thúc đẩy chuyển đổi số cho Doanh nghiệp
+                </figcaption>
+              </figure>
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="2"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Kết nối giải pháp công nghệ cùng đối tác"
+              >
+                <div class="sota-gallery-thumb">
+                  <img
+                    src="images/sota-team-2.jpg"
+                    alt="Đội ngũ Sota Group trao đổi chuyên môn và tư vấn hệ thống website"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>Kết nối giải pháp công nghệ doanh nghiệp</figcaption>
+              </figure>
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="1"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Hợp tác phát triển nguồn nhân lực IT"
+              >
+                <div class="sota-gallery-thumb">
+                  <img
+                    src="images/sota-activity-1.jpg"
+                    alt="Lễ ký kết hợp tác đào tạo nhân lực công nghệ thông tin"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>Hợp tác phát triển nguồn nhân lực IT</figcaption>
+              </figure>
+              <figure
+                class="sota-gallery-card sota-gallery-card--featured"
+                data-lb-index="0"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global"
+              >
                 <div class="sota-gallery-thumb">
                   <img
                     src="images/sota-team-1.jpg"
@@ -2222,7 +2591,41 @@
                     loading="lazy"
                   />
                 </div>
-                <figcaption>Đội ngũ Sota tại hội nghị doanh nghiệp</figcaption>
+                <figcaption>
+                  Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global
+                </figcaption>
+              </figure>
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="3"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Sự kiện thúc đẩy chuyển đổi số TP.HCM"
+              >
+                <div class="sota-gallery-thumb">
+                  <img
+                    src="images/sota-activity-4.jpg"
+                    alt="Sân khấu sự kiện chuyển đổi số hộ kinh doanh và doanh nghiệp"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>Sự kiện chuyển đổi số doanh nghiệp TP.HCM</figcaption>
+              </figure>
+              <figure
+                class="sota-gallery-card"
+                data-lb-index="4"
+                tabindex="0"
+                role="button"
+                aria-label="Phóng to ảnh Giao lưu chuyên đề cùng sinh viên công nghệ"
+              >
+                <div class="sota-gallery-thumb">
+                  <img
+                    src="images/sota-activity-2.jpg"
+                    alt="Đội ngũ Sota Group chụp ảnh lưu niệm tại chương trình đào tạo thực chiến"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>Đồng hành đào tạo thực chiến cùng đối tác</figcaption>
               </figure>
             </div>
           </div>
@@ -2549,39 +2952,8 @@
       </div>
     </main>
 
-    <!-- Footer (Opnest style: Chữ SOTA mọc lên từ sau đồi sóng Gold) -->
-    <footer class="site-footer footer-theme-gold" id="site-footer">
-      <div class="footer-bg-waves" aria-hidden="true">
-        <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
-          <!-- Lớp đồi xa (Navy sương mờ) -->
-          <path
-            class="footer-wave footer-wave--1"
-            fill="#dce6f2"
-            d="M0,232 C100,214 190,246 290,224 C390,204 480,244 580,224 C680,206 770,242 870,224 C970,208 1070,244 1170,222 C1270,204 1360,238 1440,222 L1440,340 L0,340 Z"
-          />
-          <!-- Chữ SOTA lấp ló sau ngọn đồi tiền cảnh -->
-          <text x="50%" y="268" text-anchor="middle" class="footer-svg-word">
-            SOTA
-          </text>
-          <!-- Lớp đồi tiền cảnh Midnight Blue -->
-          <path
-            class="footer-wave footer-wave--2"
-            fill="#0356c5"
-            d="M0,264 C95,246 180,278 280,258 C380,238 475,276 580,254 C685,234 785,276 890,256 C995,236 1095,274 1200,254 C1305,234 1375,268 1440,252 L1440,340 L0,340 Z"
-          />
-          <path
-            class="footer-wave footer-wave--3"
-            fill="#062459"
-            d="M0,292 C90,278 165,304 260,286 C355,268 440,302 540,284 C640,268 725,302 825,284 C925,268 1015,300 1115,282 C1215,266 1325,298 1440,280 L1440,340 L0,340 Z"
-          />
-          <path
-            class="footer-wave footer-wave--4"
-            fill="#02060e"
-            d="M0,320 C115,308 215,328 330,314 C445,302 555,328 670,312 C785,300 895,326 1015,312 C1135,300 1285,326 1440,310 L1440,340 L0,340 Z"
-          />
-        </svg>
-      </div>
-
+    <!-- Footer (White / Ice-Blue Minimal 4 cột) -->
+    <footer class="site-footer" id="site-footer">
       <div class="container footer-content-layer">
         <div class="footer-top-bar">
           <div class="footer-top-brand">
@@ -2599,6 +2971,7 @@
             </a>
             <div>
               <strong>THIẾT KẾ WEBSITE GIA LAI — SOTA GROUP</strong>
+              <span>Giải pháp Website chuẩn SEO, Tên miền &amp; Hạ tầng Cloud doanh nghiệp</span>
             </div>
           </div>
         </div>
@@ -2609,42 +2982,23 @@
             <ul class="footer-hotlines">
               <li>
                 <a href="tel:0939857111"
-                  ><span>Hotline</span><strong>0939.857.111</strong></a
+                  ><span>Hotline tư vấn</span><strong>0939.857.111</strong></a
                 >
               </li>
               <li>
                 <a href="tel:02862798839"
-                  ><span>Hotline kỹ thuật</span
+                  ><span>Kỹ thuật 24/7</span
                   ><strong>028.6279.8839</strong></a
                 >
               </li>
               <li>
-                <a href="tel:0962630824"
-                  ><span>Hotline kế toán</span><strong>096.2630.824</strong></a
-                >
-              </li>
-              <li>
                 <a href="tel:0985528427"
-                  ><span>Hotline CSKH</span><strong>0985.528.427</strong></a
-                >
-              </li>
-              <li>
-                <a href="tel:0961727370"
-                  ><span>Hotline tuyển dụng</span
-                  ><strong>0961.72.73.70</strong></a
+                  ><span>CSKH &amp; Bảo trì</span><strong>0985.528.427</strong></a
                 >
               </li>
               <li>
                 <a href="mailto:info@sotagroup.vn"
                   ><span>Email</span><strong>info@sotagroup.vn</strong></a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://sotagroup.vn/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span>Website</span><strong>sotagroup.vn</strong></a
                 >
               </li>
             </ul>
@@ -2668,7 +3022,14 @@
               <li><a href="#process">Quy trình thiết kế 6 bước</a></li>
               <li><a href="#why-sota">Năng lực &amp; Đối tác SOTA</a></li>
               <li><a href="#reviews">Cảm nhận khách hàng</a></li>
-              <li><a href="#contact">Đăng ký tư vấn miễn phí</a></li>
+              <li>
+                <a
+                  href="https://sotagroup.vn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Trang chủ Sota Group</a
+                >
+              </li>
             </ul>
           </div>
 
@@ -2677,16 +3038,14 @@
             <ul>
               <li><strong>MST / GPKD:</strong> 0317108429</li>
               <li>
-                <strong>Trụ sở TP.HCM:</strong> Tòa nhà T&amp;M Building, 160
-                Đường số 20, P. An Nhơn
+                <strong>Trụ sở TP.HCM:</strong> 160 Đường số 20, P. An Nhơn
               </li>
               <li>
                 <strong>VP Chi nhánh:</strong> 02 Trần Bình Trọng, P. Quy Nhơn,
                 Tỉnh Gia Lai
               </li>
               <li>
-                <strong>Giờ làm việc:</strong> T2–T6 (08h–17h30)<br />
-                T7 (08h–12h) • Kỹ thuật 24/7
+                <strong>Giờ làm việc:</strong> T2–T6 (08h–17h30) • T7 (08h–12h)
               </li>
             </ul>
           </div>
@@ -2705,7 +3064,7 @@
           >
 
           <div class="footer-connect">
-            <span class="footer-connect-label">Kết nối với chúng tôi</span>
+            <span class="footer-connect-label">Kết nối</span>
             <div class="footer-social-list" aria-label="Kênh mạng xã hội SOTA Group">
               <a
                 href="https://zalo.me/0939857111"
@@ -2850,6 +3209,109 @@
       </svg>
     </button>
 
-    <script src="script.js?v=30"></script>
+    <!-- Lightbox xem ảnh hoạt động SOTA (giống CEO Vietnam) -->
+    <div
+      class="sota-lightbox"
+      id="sota-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Xem ảnh hoạt động SOTA Group"
+      hidden
+    >
+      <div class="lb-topbar">
+        <div class="lb-counter" id="lb-counter">1 / 5</div>
+        <div class="lb-actions">
+          <button
+            type="button"
+            class="lb-icon-btn"
+            id="lb-zoom"
+            aria-label="Phóng to ảnh"
+            title="Phóng to / Thu nhỏ"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.35-4.35" />
+              <path d="M11 8v6M8 11h6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="lb-icon-btn"
+            id="lb-play"
+            aria-label="Tự động chuyển ảnh"
+            title="Tự động chạy"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="lb-icon-btn"
+            id="lb-fullscreen"
+            aria-label="Toàn màn hình"
+            title="Toàn màn hình"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="lb-icon-btn is-active"
+            id="lb-thumbs-toggle"
+            aria-label="Ẩn/hiện dải ảnh thu nhỏ"
+            title="Dải ảnh thu nhỏ"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="lb-icon-btn"
+            id="lb-close"
+            aria-label="Đóng trình xem ảnh"
+            title="Đóng (Esc)"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lb-stage">
+        <button
+          type="button"
+          class="lb-nav lb-nav--prev"
+          id="lb-prev"
+          aria-label="Ảnh trước"
+        >
+          &#8249;
+        </button>
+
+        <figure class="lb-figure">
+          <img id="lb-img" src="" alt="" />
+          <figcaption id="lb-caption" class="lb-caption"></figcaption>
+        </figure>
+
+        <button
+          type="button"
+          class="lb-nav lb-nav--next"
+          id="lb-next"
+          aria-label="Ảnh tiếp theo"
+        >
+          &#8250;
+        </button>
+      </div>
+
+      <div class="lb-thumbs" id="lb-thumbs" aria-label="Chọn nhanh ảnh"></div>
+    </div>
+
+    <script src="script.js?v=34"></script>
   </body>
 </html>

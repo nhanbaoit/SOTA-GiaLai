@@ -398,7 +398,119 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => moveSvc(svcIdx));
   }
 
-  // 7. Quy trình 6 bước đã chuyển sang lưới 2 cột ngang tĩnh trực quan
+  // 7. Quy trình 6 bước dạng Split Interactive (ảnh lớn bên trái + 6 bước bên phải)
+  const processSplit = document.getElementById("process-split");
+  const processStepCards = Array.from(
+    document.querySelectorAll("#process-steps-nav .process-step-card"),
+  );
+  const processSlides = Array.from(
+    document.querySelectorAll("#process-stage-media .process-stage-slide"),
+  );
+  const processTag = document.getElementById("process-stage-tag");
+  const processTitle = document.getElementById("process-stage-title");
+  const processDesc = document.getElementById("process-stage-desc");
+
+  if (processSplit && processStepCards.length && processSlides.length) {
+    let activeStepIdx = 0;
+    let processHoverTimer = null;
+    let processAutoTimer = null;
+    let processHovered = false;
+    let processInView = false;
+
+    const activateProcessStep = (idx) => {
+      activeStepIdx =
+        ((idx % processStepCards.length) + processStepCards.length) %
+        processStepCards.length;
+      const activeCard = processStepCards[activeStepIdx];
+
+      processStepCards.forEach((card, i) => {
+        const active = i === activeStepIdx;
+        card.classList.toggle("is-active", active);
+        card.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      processSlides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === activeStepIdx);
+      });
+
+      if (processTag && activeCard.dataset.stepTag) {
+        processTag.textContent = activeCard.dataset.stepTag;
+      }
+      if (processTitle) {
+        processTitle.textContent =
+          activeCard.querySelector("h3")?.textContent.trim() || "";
+      }
+      if (processDesc) {
+        processDesc.textContent =
+          activeCard.querySelector("p")?.textContent.trim() || "";
+      }
+    };
+
+    const syncProcessTimer = () => {
+      const prefersReduced =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (processAutoTimer) {
+        clearInterval(processAutoTimer);
+        processAutoTimer = null;
+      }
+      if (!prefersReduced && processInView && !processHovered) {
+        processAutoTimer = setInterval(() => {
+          activateProcessStep(activeStepIdx + 1);
+        }, 4800);
+      }
+    };
+
+    processStepCards.forEach((card, idx) => {
+      card.addEventListener("mouseenter", () => {
+        clearTimeout(processHoverTimer);
+        processHoverTimer = setTimeout(() => activateProcessStep(idx), 80);
+      });
+      card.addEventListener("click", () => {
+        clearTimeout(processHoverTimer);
+        activateProcessStep(idx);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateProcessStep(idx);
+        }
+      });
+    });
+
+    processSplit.addEventListener("mouseenter", () => {
+      processHovered = true;
+      syncProcessTimer();
+    });
+    processSplit.addEventListener("mouseleave", () => {
+      processHovered = false;
+      clearTimeout(processHoverTimer);
+      syncProcessTimer();
+    });
+    processSplit.addEventListener("focusin", () => {
+      processHovered = true;
+      syncProcessTimer();
+    });
+    processSplit.addEventListener("focusout", () => {
+      if (!processSplit.contains(document.activeElement)) {
+        processHovered = false;
+        syncProcessTimer();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const processObs = new IntersectionObserver(
+        (entries) => {
+          processInView = entries[0].isIntersecting;
+          syncProcessTimer();
+        },
+        { threshold: 0.2 },
+      );
+      processObs.observe(processSplit);
+    }
+
+    activateProcessStep(0);
+  }
 
   // 8. Đường sóng Timeline cho Stats Banner (hiển thị số tĩnh trực tiếp)
   const statsBanner = document.querySelector(".stats-banner");
@@ -900,7 +1012,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".hosting-matrix-wrap",
     ".tier-card",
     ".svc-bento-card",
-    ".process-media-item",
+    ".process-step-card",
     ".sota-gallery-card",
     ".reviews-wall",
     ".cta-strip",
@@ -937,51 +1049,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       revealTargets.forEach((el) => revealObs.observe(el));
     }
-  }
-
-  // Footer Scroll Parallax (4 layered waves + SOTA wordmark depth)
-  const siteFooter = document.getElementById("site-footer");
-  if (siteFooter && !prefersReducedMotion) {
-    const wave1 = siteFooter.querySelector(".footer-wave--1");
-    const wave2 = siteFooter.querySelector(".footer-wave--2");
-    const wave3 = siteFooter.querySelector(".footer-wave--3");
-    const wordmark = siteFooter.querySelector(".footer-svg-word");
-    let parallaxTicking = false;
-
-    function updateFooterParallax() {
-      parallaxTicking = false;
-      const rect = siteFooter.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      if (rect.top >= vh || rect.bottom <= 0) return;
-
-      // progress: 0 khi footer mới chạm đáy màn hình -> 1 khi cuộn hết xuống đáy trang
-      const progress = Math.max(
-        0,
-        Math.min(1, (vh - rect.top) / (rect.height + 40)),
-      );
-      const offset = 1 - progress;
-
-      if (wave1)
-        wave1.style.setProperty("--py", `${(offset * 46).toFixed(1)}px`);
-      if (wordmark)
-        wordmark.style.setProperty("--py", `${(offset * 78).toFixed(1)}px`);
-      if (wave2)
-        wave2.style.setProperty("--py", `${(offset * 24).toFixed(1)}px`);
-      if (wave3)
-        wave3.style.setProperty("--py", `${(offset * 10).toFixed(1)}px`);
-    }
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!parallaxTicking) {
-          parallaxTicking = true;
-          requestAnimationFrame(updateFooterParallax);
-        }
-      },
-      { passive: true },
-    );
-    updateFooterParallax();
   }
 
   // Carousel 6 thẻ tên miền nổi bật trên Mobile (scroll-snap + dots)
@@ -1033,5 +1100,161 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       { passive: true },
     );
+  }
+
+  // Lightbox xem ảnh hoạt động SOTA (CEO Vietnam style)
+  const lightbox = document.getElementById("sota-lightbox");
+  const lbTriggers = Array.from(document.querySelectorAll("[data-lb-index]"));
+  if (lightbox && lbTriggers.length) {
+    const lbItems = [
+      {
+        src: "images/sota-team-1.jpg",
+        caption: "Đội ngũ Sota Group tại Hội nghị Doanh nghiệp BC Global",
+      },
+      {
+        src: "images/sota-activity-1.jpg",
+        caption: "Lễ ký kết hợp tác MOU cùng Đại học HUFLIT",
+      },
+      {
+        src: "images/sota-team-2.jpg",
+        caption: "Đội ngũ Sota Group tư vấn & kết nối chuyển đổi số doanh nghiệp",
+      },
+      {
+        src: "images/sota-activity-4.jpg",
+        caption: "Chương trình thúc đẩy chuyển đổi số cho Doanh nghiệp TP.HCM",
+      },
+      {
+        src: "images/sota-activity-2.jpg",
+        caption: "Sota Group đồng hành đào tạo cùng FPT Polytechnic",
+      },
+    ];
+    const lbImg = document.getElementById("lb-img");
+    const lbCaption = document.getElementById("lb-caption");
+    const lbCounter = document.getElementById("lb-counter");
+    const lbThumbs = document.getElementById("lb-thumbs");
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+    const lbClose = document.getElementById("lb-close");
+    const lbZoom = document.getElementById("lb-zoom");
+    const lbPlay = document.getElementById("lb-play");
+    const lbFs = document.getElementById("lb-fullscreen");
+    const lbThumbsToggle = document.getElementById("lb-thumbs-toggle");
+
+    let currentIdx = 0;
+    let playTimer = null;
+
+    const thumbButtons = lbItems.map((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lb-thumb-btn";
+      btn.setAttribute("aria-label", `Xem ảnh ${idx + 1}: ${item.caption}`);
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = "";
+      btn.appendChild(img);
+      btn.addEventListener("click", () => showSlide(idx));
+      lbThumbs?.appendChild(btn);
+      return btn;
+    });
+
+    const stopAutoPlay = () => {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      lbPlay?.classList.remove("is-active");
+    };
+
+    const showSlide = (idx) => {
+      currentIdx = (idx + lbItems.length) % lbItems.length;
+      const item = lbItems[currentIdx];
+      lightbox.classList.remove("is-zoomed");
+      lbZoom?.classList.remove("is-active");
+      if (lbImg) {
+        lbImg.src = item.src;
+        lbImg.alt = item.caption;
+      }
+      if (lbCaption) lbCaption.textContent = item.caption;
+      if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${lbItems.length}`;
+      thumbButtons.forEach((btn, i) =>
+        btn.classList.toggle("is-active", i === currentIdx),
+      );
+    };
+
+    const openLightbox = (idx) => {
+      showSlide(idx);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      lbClose?.focus();
+    };
+
+    const closeLightbox = () => {
+      stopAutoPlay();
+      if (document.fullscreenElement === lightbox) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+      lightbox.hidden = true;
+      lightbox.classList.remove("is-zoomed");
+      document.body.style.overflow = "";
+    };
+
+    lbTriggers.forEach((trigger) => {
+      const idx = Number(trigger.dataset.lbIndex || 0);
+      trigger.addEventListener("click", () => openLightbox(idx));
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+    });
+
+    lbPrev?.addEventListener("click", () => showSlide(currentIdx - 1));
+    lbNext?.addEventListener("click", () => showSlide(currentIdx + 1));
+    lbClose?.addEventListener("click", closeLightbox);
+
+    const toggleZoom = () => {
+      const zoomed = lightbox.classList.toggle("is-zoomed");
+      lbZoom?.classList.toggle("is-active", zoomed);
+    };
+    lbZoom?.addEventListener("click", toggleZoom);
+    lbImg?.addEventListener("click", toggleZoom);
+
+    lbPlay?.addEventListener("click", () => {
+      if (playTimer) {
+        stopAutoPlay();
+      } else {
+        lbPlay.classList.add("is-active");
+        playTimer = setInterval(() => showSlide(currentIdx + 1), 2800);
+      }
+    });
+
+    lbFs?.addEventListener("click", () => {
+      if (document.fullscreenElement === lightbox) {
+        document.exitFullscreen?.().catch(() => {});
+      } else {
+        lightbox.requestFullscreen?.().catch(() => {});
+      }
+    });
+
+    lbThumbsToggle?.addEventListener("click", () => {
+      if (!lbThumbs) return;
+      const willHide = !lbThumbs.hidden;
+      lbThumbs.hidden = willHide;
+      lbThumbsToggle.classList.toggle("is-active", !willHide);
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target.classList.contains("lb-stage")) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showSlide(currentIdx - 1);
+      else if (e.key === "ArrowRight") showSlide(currentIdx + 1);
+    });
   }
 });
