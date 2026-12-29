@@ -398,71 +398,133 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => moveSvc(svcIdx));
   }
 
-  // 7. Quy trình 6 bước dạng Hover Morph Panels (Hostinger style)
-  const morphSteps = Array.from(
-    document.querySelectorAll("#process-morph .morph-step"),
-  );
-  if (morphSteps.length) {
-    let hoverTimer = null;
-    const activateStep = (target) => {
-      morphSteps.forEach((step) =>
-        step.classList.toggle("is-active", step === target),
-      );
-    };
-    morphSteps.forEach((step) => {
-      step.addEventListener("mouseenter", () => {
-        clearTimeout(hoverTimer);
-        hoverTimer = setTimeout(() => activateStep(step), 90);
-      });
-      step.addEventListener("mouseleave", () => {
-        clearTimeout(hoverTimer);
-      });
-      step.addEventListener("click", () => {
-        clearTimeout(hoverTimer);
-        activateStep(step);
-      });
-      step.addEventListener("focus", () => activateStep(step));
-    });
-  }
+  // 7. Quy trình 6 bước đã chuyển sang lưới 2 cột ngang tĩnh trực quan
 
-  // 8. Hiệu ứng Count-Up cho Stats Banner khi cuộn tới
+  // 8. Đường sóng Timeline cho Stats Banner (hiển thị số tĩnh trực tiếp)
   const statsBanner = document.querySelector(".stats-banner");
-  const countNums = document.querySelectorAll(".count-num");
-  if (statsBanner && countNums.length) {
-    let counted = false;
-    const runCountUp = () => {
-      if (counted) return;
-      counted = true;
-      const duration = 1500;
-      const start = performance.now();
+  const statsWaveProgress = document.getElementById("stats-wave-progress");
+  const statCols = Array.from(document.querySelectorAll("#stats-row .stat-col"));
+  if (statsBanner && statsWaveProgress && statCols.length) {
+    const svgEl = statsWaveProgress.ownerSVGElement;
+      const statsRowEl = document.getElementById("stats-row");
+      const totalLen = statsWaveProgress.getTotalLength();
+      statsWaveProgress.style.strokeDasharray = `${totalLen}`;
+      let stepLengths = [
+        totalLen * 0.2,
+        totalLen * 0.45,
+        totalLen * 0.7,
+        totalLen,
+      ];
+      let manualStep = null;
+      let cycleStart = performance.now();
+      const CYCLE_MS = 5600;
 
-      const tick = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        countNums.forEach((el) => {
-          const target = Number(el.dataset.target || 0);
-          const suffix = el.dataset.suffix || "";
-          const pad = Number(el.dataset.pad || 0);
-          const val = Math.round(target * eased);
-          let text = val >= 1000 ? val.toLocaleString("vi-VN") : String(val);
-          if (pad > 0) text = text.padStart(pad, "0");
-          el.textContent = text + suffix;
-        });
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    const statsObs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          runCountUp();
-          statsObs.disconnect();
+      const findLengthForSvgX = (targetX) => {
+        let lo = 0;
+        let hi = totalLen;
+        for (let i = 0; i < 18; i++) {
+          const mid = (lo + hi) / 2;
+          if (statsWaveProgress.getPointAtLength(mid).x < targetX) lo = mid;
+          else hi = mid;
         }
-      },
-      { threshold: 0.3 },
-    );
-    statsObs.observe(statsBanner);
+        return (lo + hi) / 2;
+      };
+
+      const applyWaveLength = (drawnLen, activeIdx) => {
+        statsWaveProgress.style.strokeDashoffset = `${Math.max(0, totalLen - drawnLen)}`;
+        statCols.forEach((col, i) => {
+          col.classList.toggle("is-passed", i <= activeIdx);
+          col.classList.toggle("is-active", i === activeIdx);
+        });
+      };
+
+      const wrapEl = svgEl ? svgEl.closest(".stats-timeline-wrap") : null;
+      const syncNodesToWave = () => {
+        if (!svgEl || !statsRowEl || !wrapEl) return;
+        const svgRect = svgEl.getBoundingClientRect();
+        if (!svgRect.width || !svgRect.height) return;
+        const wrapRect = wrapEl.getBoundingClientRect();
+        const svgTopInWrap = svgRect.top - wrapRect.top;
+
+        stepLengths = statCols.map((col) => {
+          const colRect = col.getBoundingClientRect();
+          const centerX = colRect.left + colRect.width / 2 - svgRect.left;
+          const svgX = Math.max(
+            0,
+            Math.min(1200, (centerX / svgRect.width) * 1200),
+          );
+          const len = findLengthForSvgX(svgX);
+          const pt = statsWaveProgress.getPointAtLength(len);
+          const node = col.querySelector(".stat-node");
+          if (node) {
+            const nodeYInWrap = svgTopInWrap + (pt.y / 110) * svgRect.height;
+            const colTopInWrap = statsRowEl.offsetTop + col.offsetTop;
+            node.style.top = `${nodeYInWrap - colTopInWrap}px`;
+          }
+          return len;
+        });
+
+        if (manualStep !== null) {
+          applyWaveLength(stepLengths[manualStep] ?? totalLen, manualStep);
+        }
+      };
+
+      statCols.forEach((col, idx) => {
+        const focusStep = () => {
+          manualStep = idx;
+          statsWaveProgress.style.opacity = "1";
+          applyWaveLength(stepLengths[idx] ?? totalLen, idx);
+        };
+        const releaseStep = () => {
+          manualStep = null;
+          cycleStart = performance.now();
+        };
+        col.addEventListener("mouseenter", focusStep);
+        col.addEventListener("focus", focusStep);
+        col.addEventListener("click", focusStep);
+        col.addEventListener("mouseleave", releaseStep);
+        col.addEventListener("blur", releaseStep);
+      });
+
+      syncNodesToWave();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncNodesToWave);
+      }
+      window.addEventListener("load", syncNodesToWave);
+      window.addEventListener("resize", syncNodesToWave);
+
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      if (reduced) {
+        applyWaveLength(totalLen, statCols.length - 1);
+      } else {
+        const tickWave = (now) => {
+          if (manualStep === null) {
+            const t = ((now - cycleStart) % CYCLE_MS) / CYCLE_MS;
+            if (t < 0.72) {
+              const p = t / 0.72;
+              const eased = 1 - Math.pow(1 - p, 1.35);
+              const drawn = eased * totalLen;
+              let passedIdx = -1;
+              stepLengths.forEach((sLen, i) => {
+                if (drawn >= sLen - 6) passedIdx = i;
+              });
+              statsWaveProgress.style.opacity = "1";
+              applyWaveLength(drawn, passedIdx);
+            } else if (t < 0.9) {
+              statsWaveProgress.style.opacity = "1";
+              applyWaveLength(totalLen, statCols.length - 1);
+            } else {
+              const fade = 1 - (t - 0.9) / 0.1;
+              statsWaveProgress.style.opacity = `${Math.max(0, fade)}`;
+              if (fade < 0.15) applyWaveLength(0, -1);
+            }
+          }
+          requestAnimationFrame(tickWave);
+        };
+        requestAnimationFrame(tickWave);
+      }
   }
 
   // 9. Modal & Form liên hệ Demo
@@ -838,8 +900,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".hosting-matrix-wrap",
     ".tier-card",
     ".svc-bento-card",
-    ".process-morph-grid",
-    ".stat-col",
+    ".process-media-item",
     ".sota-gallery-card",
     ".reviews-wall",
     ".cta-strip",
