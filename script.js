@@ -120,8 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (domainForm && domainInput && domainResult) {
-    domainForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+    const handleDomainCheck = () => {
       const val = domainInput.value.trim();
       if (!val) {
         domainResult.textContent = "";
@@ -141,6 +140,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (domainTooltip) domainTooltip.classList.remove("is-visible");
       domainResult.textContent = `Tên miền "${val}" sẵn sàng đăng ký tại Sota Gia Lai! Vui lòng để lại SĐT bên dưới để giữ tên miền.`;
+    };
+
+    domainForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleDomainCheck();
+    });
+
+    domainInput.addEventListener("keydown", (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleDomainCheck();
+      }
     });
   }
 

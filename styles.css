@@ -617,6 +617,46 @@ select:focus-visible {
   transform: translateX(250%) skewX(-20deg);
   transition: transform 0.6s ease;
 }
+.btn-blue {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--navy);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  border-color: rgba(3, 86, 197, 0.85);
+  color: var(--light);
+  box-shadow:
+    0 6px 18px rgba(3, 86, 197, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition:
+    filter 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.btn-blue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-170%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-blue:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(3, 86, 197, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+.btn-blue:hover::before {
+  transform: translateX(250%) skewX(-20deg);
+  transition: transform 0.6s ease;
+}
 .btn-ghost {
   background: transparent;
   color: var(--light);
@@ -1531,11 +1571,12 @@ select:focus-visible {
   color: var(--light);
 }
 .filter-bar--sota .filter-btn.is-active {
-  background-color: #eab308;
-  background: var(--gold-grad);
-  color: var(--on-gold);
-  border-color: transparent;
+  background-color: var(--light);
+  background: var(--light);
+  color: var(--navy);
+  border-color: var(--light);
   font-weight: 700;
+  box-shadow: 0 8px 20px rgba(2, 6, 14, 0.28);
 }
 
 .projects-stage {
@@ -1900,7 +1941,7 @@ select:focus-visible {
   border: 1px solid #dce7f7;
   border-radius: 20px;
   overflow-x: auto;
-  box-shadow: 0 16px 38px rgba(20, 18, 12, 0.05);
+  box-shadow: 0 16px 38px rgba(4, 50, 117, 0.06);
 }
 .hosting-matrix {
   width: 100%;
@@ -1913,7 +1954,7 @@ select:focus-visible {
   vertical-align: top;
   text-align: center;
   padding: 46px 20px 22px;
-  border-bottom: 1px solid #ece5d5;
+  border-bottom: 1px solid #e2ecf8;
   background: #ffffff;
 }
 .hosting-matrix thead th.hm-feature-head {
@@ -1927,7 +1968,7 @@ select:focus-visible {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--gold-text);
+  color: var(--navy-soft);
   margin-bottom: 4px;
 }
 .hm-feature-head strong {
@@ -1940,10 +1981,10 @@ select:focus-visible {
   left: 50%;
   transform: translateX(-50%);
   display: inline-block;
-  background: linear-gradient(135deg, #241e14, #14110b);
-  color: #f3d37a;
-  border: 1px solid rgba(212, 175, 95, 0.55);
-  box-shadow: 0 4px 10px rgba(20, 17, 11, 0.18);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  color: var(--light);
+  border: 1px solid rgba(3, 86, 197, 0.35);
+  box-shadow: 0 4px 12px rgba(3, 86, 197, 0.24);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1995,13 +2036,13 @@ select:focus-visible {
   font-size: 14px;
   color: var(--text);
   text-align: center;
-  border-bottom: 1px solid #f1ece0;
+  border-bottom: 1px solid #e8f0fb;
 }
 .hosting-matrix tbody td:first-child {
   text-align: left;
   padding-left: 22px;
   font-weight: 500;
-  color: #3a3428;
+  color: #1e293b;
 }
 .hosting-matrix tbody tr.hm-group-row td {
   text-align: left;
@@ -2029,8 +2070,26 @@ select:focus-visible {
   font-weight: 800;
 }
 .hm-dash {
-  color: #b4ab97;
+  color: #64748b;
   font-weight: 600;
+}
+.hosting-matrix .btn-outline {
+  background: var(--light);
+  color: var(--navy);
+  border-color: #cbd5e1;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.hosting-matrix .btn-outline:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(3, 86, 197, 0.2);
 }
 @media (max-width: 768px) {
   .projects-stage {
@@ -2062,7 +2121,7 @@ select:focus-visible {
     left: 0;
     z-index: 2;
     background: #ffffff;
-    box-shadow: 4px 0 12px rgba(20, 18, 12, 0.04);
+    box-shadow: 4px 0 12px rgba(4, 50, 117, 0.05);
   }
   .hosting-matrix tbody tr.hm-group-row td {
     position: static;
@@ -4654,7 +4713,7 @@ select:focus-visible {
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  color: var(--navy-deep);
+  color: var(--navy);
   caret-color: var(--navy-soft);
   outline: none;
 }
@@ -4697,7 +4756,7 @@ select:focus-visible {
   line-height: 1.38;
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: var(--navy-deep);
+  color: var(--navy);
   margin: 0 0 24px;
 }
 .spaceship-cta-group {
@@ -4783,8 +4842,8 @@ select:focus-visible {
 }
 .btn-hero-secondary {
   background: var(--light);
-  color: var(--text);
-  border: 1px solid #d5cbb8;
+  color: var(--navy-deep);
+  border: 1px solid #cbd5e1;
   padding: 13px 24px;
   font-weight: 600;
   transition:
@@ -4795,11 +4854,11 @@ select:focus-visible {
     box-shadow 0.22s ease;
 }
 .btn-hero-secondary:hover {
-  border-color: var(--gold-dark);
-  color: var(--gold-text);
-  background: #faf2dd;
+  border-color: var(--navy);
+  color: var(--light);
+  background: var(--navy);
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(161, 127, 62, 0.15);
+  box-shadow: 0 10px 24px rgba(3, 86, 197, 0.2);
 }
 .tld-strip-section {
   display: none;
@@ -5114,6 +5173,9 @@ select:focus-visible {
     opacity 0.25s ease,
     visibility 0.25s ease,
     transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
     box-shadow 0.25s ease,
     filter 0.25s ease;
 }
@@ -5138,12 +5200,13 @@ select:focus-visible {
 }
 .back-to-top:hover {
   transform: translateY(-3px);
-  filter: brightness(1.12);
-  background: linear-gradient(135deg, #d1a94b 0%, #faeaad 50%, #deb558 100%);
+  border-color: var(--navy-soft);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  color: var(--light);
   box-shadow:
-    0 14px 30px rgba(202, 162, 75, 0.55),
-    0 0 18px rgba(243, 220, 146, 0.45),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    0 14px 30px rgba(3, 86, 197, 0.38),
+    0 0 18px rgba(3, 86, 197, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 .back-to-top:hover::before {
   transform: translateX(220%) skewX(-20deg);
