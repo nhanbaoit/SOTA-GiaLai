@@ -220,19 +220,49 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Sticky Split Bảng giá Tên miền (tự đổi Quốc tế <-> Việt Nam khi lướt)
   // 4. (Đã chuyển sang hiển thị song song cả Tên miền Quốc tế & Việt Nam)
 
-  // 5. Center Spotlight Carousel cho Dự án + Đồng bộ Filter theo ngành
+  // 5. Center Spotlight Carousel cho Dự án + Lọc theo đúng danh mục + Auto-play 3.5s
   const filterBar = document.querySelector(".filter-bar--sota");
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projectCards = Array.from(document.querySelectorAll(".project-card"));
-  const projPrev = document.getElementById("proj-prev");
-  const projNext = document.getElementById("proj-next");
-  const projCounter = document.getElementById("proj-counter");
+  const stageEl = document.querySelector(".projects-stage");
+  let activeFilter = "all";
   let activeProjIndex = 0;
+  let projAutoTimer = null;
+  let isStagePaused = false;
+
+  function getVisibleProjectCards() {
+    if (activeFilter === "all") return projectCards;
+    return projectCards.filter(
+      (card) => card.dataset.category === activeFilter,
+    );
+  }
+
+  function stopProjectAutoplay() {
+    if (projAutoTimer) {
+      clearInterval(projAutoTimer);
+      projAutoTimer = null;
+    }
+  }
+
+  function startProjectAutoplay() {
+    stopProjectAutoplay();
+    const visibleCards = getVisibleProjectCards();
+    if (isStagePaused || document.hidden || visibleCards.length <= 1) return;
+    projAutoTimer = setInterval(() => {
+      const currentCards = getVisibleProjectCards();
+      if (currentCards.length <= 1) {
+        stopProjectAutoplay();
+        return;
+      }
+      activeProjIndex = (activeProjIndex + 1) % currentCards.length;
+      renderSpotlight();
+    }, 3500);
+  }
 
   function renderSpotlight() {
-    const total = projectCards.length;
-    if (!total) return;
-    projectCards.forEach((card, i) => {
+    const visibleCards = getVisibleProjectCards();
+    const total = visibleCards.length;
+    projectCards.forEach((card) => {
       card.classList.remove(
         "is-center",
         "is-prev",
@@ -240,6 +270,22 @@ document.addEventListener("DOMContentLoaded", () => {
         "is-far-prev",
         "is-far-next",
       );
+    });
+    if (!total) return;
+
+    if (activeProjIndex >= total || activeProjIndex < 0) {
+      activeProjIndex = 0;
+    }
+
+    visibleCards.forEach((card, i) => {
+      if (total === 1) {
+        if (i === 0) card.classList.add("is-center");
+        return;
+      }
+      if (total === 2) {
+        card.classList.add(i === activeProjIndex ? "is-center" : "is-next");
+        return;
+      }
       let diff = i - activeProjIndex;
       if (diff > total / 2) diff -= total;
       if (diff < -total / 2) diff += total;
@@ -249,68 +295,64 @@ document.addEventListener("DOMContentLoaded", () => {
       else if (diff === -2) card.classList.add("is-far-prev");
       else if (diff === 2) card.classList.add("is-far-next");
     });
-    if (projCounter) {
-      projCounter.textContent = `${String(activeProjIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    }
-  }
-
-  function syncFilterBtnByIndex(idx) {
-    const cat = projectCards[idx]?.dataset.category;
-    if (!cat) return;
-    const isAllActive = document
-      .querySelector('.filter-btn[data-filter="all"]')
-      ?.classList.contains("is-active");
-    if (isAllActive) return;
-    filterBtns.forEach((b) =>
-      b.classList.toggle("is-active", b.dataset.filter === cat),
-    );
   }
 
   if (projectCards.length) {
     renderSpotlight();
-    projPrev?.addEventListener("click", () => {
-      activeProjIndex =
-        (activeProjIndex - 1 + projectCards.length) % projectCards.length;
-      renderSpotlight();
-      syncFilterBtnByIndex(activeProjIndex);
-    });
-    projNext?.addEventListener("click", () => {
-      activeProjIndex = (activeProjIndex + 1) % projectCards.length;
-      renderSpotlight();
-      syncFilterBtnByIndex(activeProjIndex);
-    });
-    projectCards.forEach((card, i) => {
+    startProjectAutoplay();
+
+    projectCards.forEach((card) => {
       card.addEventListener("click", () => {
-        if (i === activeProjIndex) return;
-        activeProjIndex = i;
+        const visibleCards = getVisibleProjectCards();
+        const visIdx = visibleCards.indexOf(card);
+        if (visIdx === -1 || visIdx === activeProjIndex) return;
+        activeProjIndex = visIdx;
         renderSpotlight();
-        syncFilterBtnByIndex(activeProjIndex);
+        startProjectAutoplay();
       });
     });
 
+    // Tạm dừng chuyển slide khi người dùng hover/chạm để xem trang web
+    stageEl?.addEventListener("mouseenter", () => {
+      isStagePaused = true;
+      stopProjectAutoplay();
+    });
+    stageEl?.addEventListener("mouseleave", () => {
+      isStagePaused = false;
+      startProjectAutoplay();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopProjectAutoplay();
+      else startProjectAutoplay();
+    });
+
     // Touch swipe cho mobile
-    const stageEl = document.querySelector(".projects-stage");
     let touchStartX = 0;
     stageEl?.addEventListener(
       "touchstart",
       (e) => {
         touchStartX = e.changedTouches[0].screenX;
+        isStagePaused = true;
+        stopProjectAutoplay();
       },
       { passive: true },
     );
     stageEl?.addEventListener(
       "touchend",
       (e) => {
+        const visibleCards = getVisibleProjectCards();
         const dx = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(dx) > 40) {
+        if (visibleCards.length > 1 && Math.abs(dx) > 40) {
           activeProjIndex =
             dx < 0
-              ? (activeProjIndex + 1) % projectCards.length
-              : (activeProjIndex - 1 + projectCards.length) %
-                projectCards.length;
+              ? (activeProjIndex + 1) % visibleCards.length
+              : (activeProjIndex - 1 + visibleCards.length) %
+                visibleCards.length;
           renderSpotlight();
-          syncFilterBtnByIndex(activeProjIndex);
         }
+        isStagePaused = false;
+        startProjectAutoplay();
       },
       { passive: true },
     );
@@ -332,19 +374,10 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      const filter = btn.dataset.filter;
-      if (filter === "all") {
-        activeProjIndex = 0;
-        renderSpotlight();
-        return;
-      }
-      const targetIdx = projectCards.findIndex(
-        (card) => card.dataset.category === filter,
-      );
-      if (targetIdx !== -1) {
-        activeProjIndex = targetIdx;
-        renderSpotlight();
-      }
+      activeFilter = btn.dataset.filter || "all";
+      activeProjIndex = 0;
+      renderSpotlight();
+      startProjectAutoplay();
     });
   });
 
@@ -527,128 +560,130 @@ document.addEventListener("DOMContentLoaded", () => {
   // 8. Đường sóng Timeline cho Stats Banner (hiển thị số tĩnh trực tiếp)
   const statsBanner = document.querySelector(".stats-banner");
   const statsWaveProgress = document.getElementById("stats-wave-progress");
-  const statCols = Array.from(document.querySelectorAll("#stats-row .stat-col"));
+  const statCols = Array.from(
+    document.querySelectorAll("#stats-row .stat-col"),
+  );
   if (statsBanner && statsWaveProgress && statCols.length) {
     const svgEl = statsWaveProgress.ownerSVGElement;
-      const statsRowEl = document.getElementById("stats-row");
-      const totalLen = statsWaveProgress.getTotalLength();
-      statsWaveProgress.style.strokeDasharray = `${totalLen}`;
-      let stepLengths = [
-        totalLen * 0.2,
-        totalLen * 0.45,
-        totalLen * 0.7,
-        totalLen,
-      ];
-      let manualStep = null;
-      let cycleStart = performance.now();
-      const CYCLE_MS = 5600;
+    const statsRowEl = document.getElementById("stats-row");
+    const totalLen = statsWaveProgress.getTotalLength();
+    statsWaveProgress.style.strokeDasharray = `${totalLen}`;
+    let stepLengths = [
+      totalLen * 0.2,
+      totalLen * 0.45,
+      totalLen * 0.7,
+      totalLen,
+    ];
+    let manualStep = null;
+    let cycleStart = performance.now();
+    const CYCLE_MS = 5600;
 
-      const findLengthForSvgX = (targetX) => {
-        let lo = 0;
-        let hi = totalLen;
-        for (let i = 0; i < 18; i++) {
-          const mid = (lo + hi) / 2;
-          if (statsWaveProgress.getPointAtLength(mid).x < targetX) lo = mid;
-          else hi = mid;
+    const findLengthForSvgX = (targetX) => {
+      let lo = 0;
+      let hi = totalLen;
+      for (let i = 0; i < 18; i++) {
+        const mid = (lo + hi) / 2;
+        if (statsWaveProgress.getPointAtLength(mid).x < targetX) lo = mid;
+        else hi = mid;
+      }
+      return (lo + hi) / 2;
+    };
+
+    const applyWaveLength = (drawnLen, activeIdx) => {
+      statsWaveProgress.style.strokeDashoffset = `${Math.max(0, totalLen - drawnLen)}`;
+      statCols.forEach((col, i) => {
+        col.classList.toggle("is-passed", i <= activeIdx);
+        col.classList.toggle("is-active", i === activeIdx);
+      });
+    };
+
+    const wrapEl = svgEl ? svgEl.closest(".stats-timeline-wrap") : null;
+    const syncNodesToWave = () => {
+      if (!svgEl || !statsRowEl || !wrapEl) return;
+      const svgRect = svgEl.getBoundingClientRect();
+      if (!svgRect.width || !svgRect.height) return;
+      const wrapRect = wrapEl.getBoundingClientRect();
+      const svgTopInWrap = svgRect.top - wrapRect.top;
+
+      stepLengths = statCols.map((col) => {
+        const colRect = col.getBoundingClientRect();
+        const centerX = colRect.left + colRect.width / 2 - svgRect.left;
+        const svgX = Math.max(
+          0,
+          Math.min(1200, (centerX / svgRect.width) * 1200),
+        );
+        const len = findLengthForSvgX(svgX);
+        const pt = statsWaveProgress.getPointAtLength(len);
+        const node = col.querySelector(".stat-node");
+        if (node) {
+          const nodeYInWrap = svgTopInWrap + (pt.y / 110) * svgRect.height;
+          const colTopInWrap = statsRowEl.offsetTop + col.offsetTop;
+          node.style.top = `${nodeYInWrap - colTopInWrap}px`;
         }
-        return (lo + hi) / 2;
-      };
-
-      const applyWaveLength = (drawnLen, activeIdx) => {
-        statsWaveProgress.style.strokeDashoffset = `${Math.max(0, totalLen - drawnLen)}`;
-        statCols.forEach((col, i) => {
-          col.classList.toggle("is-passed", i <= activeIdx);
-          col.classList.toggle("is-active", i === activeIdx);
-        });
-      };
-
-      const wrapEl = svgEl ? svgEl.closest(".stats-timeline-wrap") : null;
-      const syncNodesToWave = () => {
-        if (!svgEl || !statsRowEl || !wrapEl) return;
-        const svgRect = svgEl.getBoundingClientRect();
-        if (!svgRect.width || !svgRect.height) return;
-        const wrapRect = wrapEl.getBoundingClientRect();
-        const svgTopInWrap = svgRect.top - wrapRect.top;
-
-        stepLengths = statCols.map((col) => {
-          const colRect = col.getBoundingClientRect();
-          const centerX = colRect.left + colRect.width / 2 - svgRect.left;
-          const svgX = Math.max(
-            0,
-            Math.min(1200, (centerX / svgRect.width) * 1200),
-          );
-          const len = findLengthForSvgX(svgX);
-          const pt = statsWaveProgress.getPointAtLength(len);
-          const node = col.querySelector(".stat-node");
-          if (node) {
-            const nodeYInWrap = svgTopInWrap + (pt.y / 110) * svgRect.height;
-            const colTopInWrap = statsRowEl.offsetTop + col.offsetTop;
-            node.style.top = `${nodeYInWrap - colTopInWrap}px`;
-          }
-          return len;
-        });
-
-        if (manualStep !== null) {
-          applyWaveLength(stepLengths[manualStep] ?? totalLen, manualStep);
-        }
-      };
-
-      statCols.forEach((col, idx) => {
-        const focusStep = () => {
-          manualStep = idx;
-          statsWaveProgress.style.opacity = "1";
-          applyWaveLength(stepLengths[idx] ?? totalLen, idx);
-        };
-        const releaseStep = () => {
-          manualStep = null;
-          cycleStart = performance.now();
-        };
-        col.addEventListener("mouseenter", focusStep);
-        col.addEventListener("focus", focusStep);
-        col.addEventListener("click", focusStep);
-        col.addEventListener("mouseleave", releaseStep);
-        col.addEventListener("blur", releaseStep);
+        return len;
       });
 
-      syncNodesToWave();
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncNodesToWave);
+      if (manualStep !== null) {
+        applyWaveLength(stepLengths[manualStep] ?? totalLen, manualStep);
       }
-      window.addEventListener("load", syncNodesToWave);
-      window.addEventListener("resize", syncNodesToWave);
+    };
 
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      if (reduced) {
-        applyWaveLength(totalLen, statCols.length - 1);
-      } else {
-        const tickWave = (now) => {
-          if (manualStep === null) {
-            const t = ((now - cycleStart) % CYCLE_MS) / CYCLE_MS;
-            if (t < 0.72) {
-              const p = t / 0.72;
-              const eased = 1 - Math.pow(1 - p, 1.35);
-              const drawn = eased * totalLen;
-              let passedIdx = -1;
-              stepLengths.forEach((sLen, i) => {
-                if (drawn >= sLen - 6) passedIdx = i;
-              });
-              statsWaveProgress.style.opacity = "1";
-              applyWaveLength(drawn, passedIdx);
-            } else if (t < 0.9) {
-              statsWaveProgress.style.opacity = "1";
-              applyWaveLength(totalLen, statCols.length - 1);
-            } else {
-              const fade = 1 - (t - 0.9) / 0.1;
-              statsWaveProgress.style.opacity = `${Math.max(0, fade)}`;
-              if (fade < 0.15) applyWaveLength(0, -1);
-            }
+    statCols.forEach((col, idx) => {
+      const focusStep = () => {
+        manualStep = idx;
+        statsWaveProgress.style.opacity = "1";
+        applyWaveLength(stepLengths[idx] ?? totalLen, idx);
+      };
+      const releaseStep = () => {
+        manualStep = null;
+        cycleStart = performance.now();
+      };
+      col.addEventListener("mouseenter", focusStep);
+      col.addEventListener("focus", focusStep);
+      col.addEventListener("click", focusStep);
+      col.addEventListener("mouseleave", releaseStep);
+      col.addEventListener("blur", releaseStep);
+    });
+
+    syncNodesToWave();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNodesToWave);
+    }
+    window.addEventListener("load", syncNodesToWave);
+    window.addEventListener("resize", syncNodesToWave);
+
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduced) {
+      applyWaveLength(totalLen, statCols.length - 1);
+    } else {
+      const tickWave = (now) => {
+        if (manualStep === null) {
+          const t = ((now - cycleStart) % CYCLE_MS) / CYCLE_MS;
+          if (t < 0.72) {
+            const p = t / 0.72;
+            const eased = 1 - Math.pow(1 - p, 1.35);
+            const drawn = eased * totalLen;
+            let passedIdx = -1;
+            stepLengths.forEach((sLen, i) => {
+              if (drawn >= sLen - 6) passedIdx = i;
+            });
+            statsWaveProgress.style.opacity = "1";
+            applyWaveLength(drawn, passedIdx);
+          } else if (t < 0.9) {
+            statsWaveProgress.style.opacity = "1";
+            applyWaveLength(totalLen, statCols.length - 1);
+          } else {
+            const fade = 1 - (t - 0.9) / 0.1;
+            statsWaveProgress.style.opacity = `${Math.max(0, fade)}`;
+            if (fade < 0.15) applyWaveLength(0, -1);
           }
-          requestAnimationFrame(tickWave);
-        };
+        }
         requestAnimationFrame(tickWave);
-      }
+      };
+      requestAnimationFrame(tickWave);
+    }
   }
 
   // 9. Modal & Form liên hệ Demo
@@ -926,75 +961,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 11. Sticky Floating Pill Sub-Nav + Sliding Black Pill (Hostinger style)
-  const floatingNav = document.getElementById("floating-subnav");
-  if (floatingNav) {
-    const fnavGlider = floatingNav.querySelector(".fnav-glider");
-    const fnavLinks = Array.from(floatingNav.querySelectorAll(".fnav-item"));
-    const fnavSections = fnavLinks
-      .map((link) => document.getElementById(link.dataset.section))
-      .filter(Boolean);
-
-    const moveGlider = (activeLink) => {
-      if (!fnavGlider || !activeLink) return;
-      const padLeft =
-        parseFloat(getComputedStyle(floatingNav).paddingLeft) || 5;
-      fnavGlider.style.width = `${activeLink.offsetWidth}px`;
-      fnavGlider.style.transform = `translateX(${activeLink.offsetLeft - padLeft}px)`;
-    };
-
-    let clickLockTimer = null;
-
-    const setActiveLink = (activeLink) => {
-      if (!activeLink) return;
-      fnavLinks.forEach((link) => {
-        link.classList.toggle("is-active", link === activeLink);
-      });
-      moveGlider(activeLink);
-    };
-
-    const updateFloatingNav = () => {
-      if (clickLockTimer) return;
-      const triggerViewportY = 240;
-      let activeId = fnavSections[0]?.id || "";
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40;
-      if (atBottom && fnavSections.length) {
-        activeId = fnavSections[fnavSections.length - 1].id;
-      } else {
-        for (const sec of fnavSections) {
-          if (sec.getBoundingClientRect().top <= triggerViewportY) {
-            activeId = sec.id;
-          }
-        }
-      }
-      const activeLink =
-        fnavLinks.find((link) => link.dataset.section === activeId) ||
-        fnavLinks[0];
-      setActiveLink(activeLink);
-    };
-
-    fnavLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        setActiveLink(link);
-        clearTimeout(clickLockTimer);
-        clickLockTimer = setTimeout(() => {
-          clickLockTimer = null;
-          updateFloatingNav();
-        }, 750);
-      });
-    });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(updateFloatingNav);
-    }
-
-    window.addEventListener("scroll", updateFloatingNav, { passive: true });
-    window.addEventListener("resize", updateFloatingNav);
-    updateFloatingNav();
-  }
-
   // Back to Top Button
   const backToTopBtn = document.getElementById("back-to-top");
   if (backToTopBtn) {
@@ -1129,7 +1095,8 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         src: "images/sota-team-2.jpg",
-        caption: "Đội ngũ Sota Group tư vấn & kết nối chuyển đổi số doanh nghiệp",
+        caption:
+          "Đội ngũ Sota Group tư vấn & kết nối chuyển đổi số doanh nghiệp",
       },
       {
         src: "images/sota-activity-4.jpg",
@@ -1187,7 +1154,8 @@ document.addEventListener("DOMContentLoaded", () => {
         lbImg.alt = item.caption;
       }
       if (lbCaption) lbCaption.textContent = item.caption;
-      if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${lbItems.length}`;
+      if (lbCounter)
+        lbCounter.textContent = `${currentIdx + 1} / ${lbItems.length}`;
       thumbButtons.forEach((btn, i) =>
         btn.classList.toggle("is-active", i === currentIdx),
       );
