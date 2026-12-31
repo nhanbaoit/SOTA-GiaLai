@@ -111,19 +111,116 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const domainTooltip = document.getElementById("domain-tooltip");
   let tooltipTimer = null;
+  let domainCheckSeq = 0;
 
-  if (domainInput && domainTooltip) {
+  const clearDomainResult = () => {
+    if (!domainResult) return;
+    domainCheckSeq += 1;
+    domainResult.textContent = "";
+    domainResult.classList.remove("is-error", "is-available", "is-taken");
+  };
+
+  const setDomainResult = (message, statusClass) => {
+    if (!domainResult) return;
+    domainResult.textContent = message;
+    domainResult.classList.remove("is-error", "is-available", "is-taken");
+    if (statusClass) domainResult.classList.add(statusClass);
+  };
+
+  const parseAndValidateDomain = (rawInput) => {
+    let candidate = rawInput.trim();
+    let wasUrl = false;
+    if (/^(https?:)?\/\//i.test(candidate)) {
+      wasUrl = true;
+      try {
+        const parsed = new URL(
+          candidate.startsWith("//") ? `https:${candidate}` : candidate,
+        );
+        candidate = parsed.hostname;
+      } catch {
+        candidate = candidate
+          .replace(/^(https?:)?\/\//i, "")
+          .split(/[/?#:]/)[0];
+      }
+    }
+    candidate = candidate.toLowerCase();
+
+    if (!candidate || candidate.length > 253) {
+      return {
+        valid: false,
+        reason: "Tên miền hơi dài (tối đa 253 ký tự), bạn rút gọn lại giúp SOTA nhé.",
+      };
+    }
+    if (candidate.includes("..") || !candidate.includes(".")) {
+      return {
+        valid: false,
+        reason:
+          "Hãy nhập tên miền đầy đủ gồm cả phần đuôi nhé (ví dụ: sotagialai.vn hoặc thuonghieu.com).",
+      };
+    }
+
+    const labels = candidate.split(".");
+    const labelRegex = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+    for (const label of labels) {
+      if (label.length > 63) {
+        return {
+          valid: false,
+          reason:
+            "Tên miền hơi dài — mỗi phần tối đa 63 ký tự, bạn rút gọn lại nhé.",
+        };
+      }
+      if (label.length < 1 || !labelRegex.test(label)) {
+        return {
+          valid: false,
+          reason:
+            'Tên miền chưa đúng quy chuẩn — chỉ dùng chữ cái, số và dấu "-" ở giữa, không đặt "-" ở đầu hoặc cuối nhé.',
+        };
+      }
+    }
+    const tld = labels[labels.length - 1];
+    if (!/^[a-z]{2,}$/.test(tld)) {
+      return {
+        valid: false,
+        reason: `Đuôi ".${tld}" chưa hợp lệ, bạn thử chọn đuôi phổ biến như .vn, .com.vn hoặc .com nhé.`,
+      };
+    }
+
+    return { valid: true, domain: candidate, wasUrl };
+  };
+
+  const checkDomainDns = async (domain) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(
+        `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=NS`,
+        { signal: controller.signal },
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.Status === 0) return "taken";
+      if (data.Status === 3) return "available";
+      return "unknown";
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
+
+  if (domainInput) {
     domainInput.addEventListener("input", () => {
-      domainTooltip.classList.remove("is-visible");
-      clearTimeout(tooltipTimer);
+      if (domainTooltip) {
+        domainTooltip.classList.remove("is-visible");
+        clearTimeout(tooltipTimer);
+      }
+      clearDomainResult();
     });
   }
 
   if (domainForm && domainInput && domainResult) {
-    const handleDomainCheck = () => {
-      const val = domainInput.value.trim();
-      if (!val) {
-        domainResult.textContent = "";
+    const handleDomainCheck = async () => {
+      const rawVal = domainInput.value.trim();
+      if (!rawVal) {
+        clearDomainResult();
         if (domainTooltip) {
           domainTooltip.classList.add("is-visible");
           clearTimeout(tooltipTimer);
@@ -132,14 +229,92 @@ document.addEventListener("DOMContentLoaded", () => {
             2600,
           );
         } else {
-          domainResult.textContent =
-            "Vui lòng nhập tên miền bạn muốn kiểm tra (vd: sotagialai.vn).";
+          setDomainResult(
+            "Vui lòng nhập tên miền bạn muốn kiểm tra (vd: sotagialai.vn).",
+            "is-error",
+          );
         }
         domainInput.focus();
         return;
       }
       if (domainTooltip) domainTooltip.classList.remove("is-visible");
-      domainResult.textContent = `Tên miền "${val}" sẵn sàng đăng ký tại Sota Gia Lai! Vui lòng để lại SĐT bên dưới để giữ tên miền.`;
+
+      const activeMode =
+        document.querySelector(".mode-btn.is-active")?.dataset.mode || "single";
+      const candidates =
+        activeMode === "multi"
+          ? rawVal
+              .split(/[,\n]+/)
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [rawVal];
+
+      const parsedList = candidates.map(parseAndValidateDomain);
+      const firstInvalid = parsedList.find((item) => !item.valid);
+      if (firstInvalid) {
+        setDomainResult(firstInvalid.reason, "is-error");
+        domainInput.focus();
+        return;
+      }
+
+      const validDomains = parsedList.map((item) => item.domain);
+      if (parsedList.length === 1 && parsedList[0].wasUrl) {
+        domainInput.value = validDomains[0];
+      }
+
+      const seq = ++domainCheckSeq;
+      setDomainResult(`Đang tra cứu tên miền "${validDomains.join(", ")}"...`, null);
+
+      try {
+        const statuses = await Promise.all(
+          validDomains.map(async (d) => ({
+            domain: d,
+            status: await checkDomainDns(d),
+          })),
+        );
+        if (seq !== domainCheckSeq) return;
+
+        if (statuses.length === 1) {
+          const { domain, status } = statuses[0];
+          if (status === "taken") {
+            setDomainResult(
+              `Tiếc quá! "${domain}" đã có chủ sở hữu. Bạn thử đổi sang đuôi khác (.vn, .com.vn) hoặc tên gần giống nhé!`,
+              "is-taken",
+            );
+          } else if (status === "available") {
+            setDomainResult(
+              `Tin vui! "${domain}" có thể vẫn còn trống — liên hệ SOTA Gia Lai để kiểm tra chính xác & giữ tên miền sớm nhất nhé.`,
+              "is-available",
+            );
+          } else {
+            setDomainResult(
+              `Hiện chưa kiểm tra trực tuyến được cho "${domain}". Gọi ngay 0939.857.111 để chuyên viên SOTA tra cứu giúp bạn nhé!`,
+              "is-error",
+            );
+          }
+          return;
+        }
+
+        const summary = statuses
+          .map(({ domain, status }) => {
+            if (status === "taken") return `${domain}: Đã có người đăng ký`;
+            if (status === "available") return `${domain}: Có thể còn trống`;
+            return `${domain}: Cần kiểm tra thêm`;
+          })
+          .join(" • ");
+        const allTaken = statuses.every((s) => s.status === "taken");
+        const anyAvail = statuses.some((s) => s.status === "available");
+        setDomainResult(
+          summary,
+          allTaken ? "is-taken" : anyAvail ? "is-available" : "is-error",
+        );
+      } catch {
+        if (seq !== domainCheckSeq) return;
+        setDomainResult(
+          `Hiện chưa kiểm tra trực tuyến được cho "${validDomains.join(", ")}". Gọi ngay 0939.857.111 để chuyên viên SOTA tra cứu giúp bạn nhé!`,
+          "is-error",
+        );
+      }
     };
 
     domainForm.addEventListener("submit", (e) => {
@@ -261,6 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderSpotlight() {
     const visibleCards = getVisibleProjectCards();
+    const visibleSet = new Set(visibleCards);
     const total = visibleCards.length;
     projectCards.forEach((card) => {
       card.classList.remove(
@@ -270,6 +446,15 @@ document.addEventListener("DOMContentLoaded", () => {
         "is-far-prev",
         "is-far-next",
       );
+      const isVisible = visibleSet.has(card);
+      card.classList.toggle("is-filtered-out", !isVisible);
+      if (isVisible) {
+        card.removeAttribute("aria-hidden");
+        card.removeAttribute("inert");
+      } else {
+        card.setAttribute("aria-hidden", "true");
+        card.setAttribute("inert", "");
+      }
     });
     if (!total) return;
 
@@ -372,8 +557,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
       activeFilter = btn.dataset.filter || "all";
       activeProjIndex = 0;
       renderSpotlight();
@@ -441,6 +629,400 @@ document.addEventListener("DOMContentLoaded", () => {
       dot.addEventListener("click", () => moveSvc(Number(dot.dataset.idx))),
     );
     window.addEventListener("resize", () => moveSvc(svcIdx));
+  }
+
+  // 6C. Bảng giá Hosting đầy đủ 23 gói trên trang bang-gia.html
+  const hostingFullPanels = document.getElementById("hosting-full-panels");
+  if (hostingFullPanels) {
+    const HOSTING_CATALOG = {
+      "full-personal": {
+        label: "Cá nhân",
+        plans: [
+          {
+            name: "Cá Nhân",
+            storage: "3GB",
+            price: 279000,
+            specs: [
+              "70GB Băng thông",
+              "30 Sub Domain",
+              "3 MySQL",
+              "3 Addon Domain",
+              "30 Park Domain",
+            ],
+          },
+          {
+            name: "Cá Nhân +",
+            storage: "4GB",
+            price: 350000,
+            featured: true,
+            specs: [
+              "120GB Băng thông",
+              "40 Sub Domain",
+              "4 MySQL",
+              "4 Addon Domain",
+              "40 Park Domain",
+            ],
+          },
+          {
+            name: "Cá Nhân ++",
+            storage: "5GB",
+            price: 406000,
+            specs: [
+              "160GB Băng thông",
+              "60 Sub Domain",
+              "5 MySQL",
+              "5 Addon Domain",
+              "60 Park Domain",
+            ],
+          },
+          {
+            name: "Cửa Hàng +",
+            storage: "7GB",
+            price: 500000,
+            specs: [
+              "280GB Băng thông",
+              "120 Sub Domain",
+              "7 MySQL",
+              "7 Addon Domain",
+              "120 Park Domain",
+            ],
+          },
+          {
+            name: "Cửa Hàng ++",
+            storage: "8GB",
+            price: 542000,
+            specs: [
+              "340GB Băng thông",
+              "180 Sub Domain",
+              "8 MySQL",
+              "8 Addon Domain",
+              "180 Park Domain",
+            ],
+          },
+          {
+            name: "Doanh Nghiệp",
+            storage: "10GB",
+            price: 600000,
+            specs: [
+              "KGH Băng thông",
+              "400 Sub Domain",
+              "10 MySQL",
+              "10 Addon Domain",
+              "400 Park Domain",
+            ],
+          },
+        ],
+      },
+      "full-standard": {
+        label: "Phổ thông",
+        plans: [
+          {
+            name: "Doanh Nghiệp",
+            storage: "16GB",
+            price: 840000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "16 MySQL",
+              "16 Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "DN +",
+            storage: "20GB",
+            price: 1000000,
+            featured: true,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "20 MySQL",
+              "20 Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "DN ++",
+            storage: "30GB",
+            price: 1340000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "30 MySQL",
+              "30 Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "DN +++",
+            storage: "40GB",
+            price: 1667000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Địa chỉ email",
+              "KGH Sub Domain",
+              "40 MySQL",
+              "40 Addon Domain",
+              "Park Domain",
+            ],
+          },
+          {
+            name: "DN +++",
+            storage: "50GB",
+            price: 2000000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "50 MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "DN ++++",
+            storage: "60GB",
+            price: 2334000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "60 MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "DN +++++",
+            storage: "70GB",
+            price: 2670000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "70 MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "SEO HOSTING (DN)",
+            storage: "80GB",
+            price: 2980000,
+            specs: [
+              "KGH Băng thông",
+              "10 Địa chỉ email",
+              "KGH Sub Domain",
+              "80 MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "SEO HOSTING PRO",
+            storage: "90GB",
+            price: 3200000,
+            specs: [
+              "KGH Băng thông",
+              "20 Địa chỉ email",
+              "KGH Sub Domain",
+              "90 MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+        ],
+      },
+      "full-pro": {
+        label: "Chuyên nghiệp",
+        plans: [
+          {
+            name: "SUPER HOSTING",
+            storage: "100GB",
+            price: 3888000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "SUPER HOSTING +",
+            storage: "120GB",
+            price: 4428000,
+            featured: true,
+            specs: [
+              "KGH Băng thông",
+              "KGH Địa chỉ email",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "SUPER HOSTING ++",
+            storage: "130GB",
+            price: 4430000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "SUPER HOSTING +++",
+            storage: "150GB",
+            price: 5400000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "PREMIUM HOSTING +",
+            storage: "200GB",
+            price: 6000000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+        ],
+      },
+      "full-vip": {
+        label: "VIP",
+        plans: [
+          {
+            name: "PREMIUM HOSTING ++",
+            storage: "300GB",
+            price: 8000000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "TẬP ĐOÀN 500GB",
+            storage: "500GB",
+            price: 11000000,
+            featured: true,
+            specs: [
+              "KGH Băng thông",
+              "KGH Địa chỉ email",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+          {
+            name: "TẬP ĐOÀN +",
+            storage: "1TB",
+            price: 16000000,
+            specs: [
+              "KGH Băng thông",
+              "KGH Sub Domain",
+              "KGH MySQL",
+              "KGH Addon Domain",
+              "KGH Park Domain",
+            ],
+          },
+        ],
+      },
+    };
+
+    const fmtVnd = (n) => `${Math.round(n).toLocaleString("vi-VN")}đ`;
+    let currentCatalogTab = "full-personal";
+    let currentYears = 1;
+    let currentDiscount = 0;
+
+    const renderHostingCatalog = () => {
+      const group = HOSTING_CATALOG[currentCatalogTab];
+      if (!group) return;
+      const months = currentYears * 12;
+      hostingFullPanels.innerHTML = `<div class="hosting-full-grid">${group.plans
+        .map((plan) => {
+          const origTotal = plan.price * months;
+          const finalTotal = origTotal * (1 - currentDiscount);
+          const saved = origTotal - finalTotal;
+          const pkgLabel = `Hosting ${group.label} — ${plan.name} (${plan.storage}) • ${currentYears} năm (${fmtVnd(finalTotal)})`;
+          return `
+            <article class="hosting-full-card${plan.featured ? " is-featured" : ""}">
+              ${plan.featured ? '<span class="hosting-full-badge">Phổ biến nhất</span>' : ""}
+              <div class="hosting-full-head">
+                <div>
+                  <span class="hosting-full-eyebrow">GÓI HOSTING</span>
+                  <h3>${plan.name}</h3>
+                </div>
+                <div class="hosting-full-storage">
+                  <strong>${plan.storage}</strong>
+                  <span>DUNG LƯỢNG</span>
+                </div>
+              </div>
+              <div class="hosting-full-price">${fmtVnd(plan.price)}<span>/tháng</span></div>
+              <ul class="hosting-full-specs">
+                ${plan.specs.map((s) => `<li>✓ ${s}</li>`).join("")}
+              </ul>
+              <div class="hosting-full-summary">
+                ${
+                  saved > 0
+                    ? `<div class="summary-top"><span>Tổng ${currentYears} năm</span><span class="summary-save">Tiết kiệm ${fmtVnd(saved)}</span></div>
+                       <div class="summary-bottom"><s>${fmtVnd(origTotal)}</s><strong class="is-total">${fmtVnd(finalTotal)}</strong></div>`
+                    : `<div class="summary-top"><span>Tổng ${currentYears} năm</span><strong class="is-total">${fmtVnd(finalTotal)}</strong></div>`
+                }
+              </div>
+              <button type="button" class="btn btn-blue btn-full js-hosting-order" data-package="${pkgLabel}">
+                Đăng ký →
+              </button>
+            </article>
+          `;
+        })
+        .join("")}</div>`;
+    };
+
+    document.querySelectorAll("#hosting .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentCatalogTab = btn.dataset.tab || "full-personal";
+        renderHostingCatalog();
+      });
+    });
+
+    const termBtns = document.querySelectorAll(".hosting-term-btn");
+    termBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentYears = Number(btn.dataset.years || 1);
+        currentDiscount = Number(btn.dataset.discount || 0);
+        termBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        renderHostingCatalog();
+      });
+    });
+
+    hostingFullPanels.addEventListener("click", (e) => {
+      const btn = e.target.closest(".js-hosting-order");
+      if (!btn) return;
+      openModal({
+        triggerEl: btn,
+        service: "hosting",
+        packageName: btn.dataset.package || "Hosting",
+      });
+    });
+
+    renderHostingCatalog();
   }
 
   // 7. Quy trình 6 bước dạng Split Interactive (ảnh lớn bên trái + 6 bước bên phải)
@@ -686,54 +1268,179 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Helper Focus Trap cho Dialog/Modal
+  const getFocusableElements = (container) => {
+    if (!container) return [];
+    const selector = [
+      "a[href]",
+      "button:not([disabled])",
+      "input:not([disabled]):not([type='hidden'])",
+      "select:not([disabled])",
+      "textarea:not([disabled])",
+      "[tabindex]:not([tabindex='-1'])",
+    ].join(",");
+    return Array.from(container.querySelectorAll(selector)).filter((el) => {
+      if (el.closest("[hidden]")) return false;
+      return el.offsetParent !== null || el === document.activeElement;
+    });
+  };
+
+  const handleDialogFocusTrap = (e, container) => {
+    if (e.key !== "Tab") return;
+    const focusables = getFocusableElements(container);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   // 9. Modal & Form liên hệ Demo
   const contactModal = document.getElementById("contact-modal");
+  const contactDialog = contactModal?.querySelector(".contact-modal-dialog");
   const openContactBtn = document.getElementById("open-contact-modal");
   const closeContactBtn = document.getElementById("close-contact-modal");
   const contactBackdrop = document.getElementById("contact-modal-backdrop");
-  const fullNameInput = document.getElementById("fullName");
+  const fullNameInput = document.getElementById("c-name");
+  const phoneInput = document.getElementById("c-phone");
+  const serviceSelect = document.getElementById("c-service");
+  const packageGroup = document.getElementById("c-package-group");
+  const packageInput = document.getElementById("c-package");
+  const formStatus = document.getElementById("form-status");
+  let lastModalTrigger = null;
 
-  const openModal = () => {
+  const openModal = ({ triggerEl = null, service = null, packageName = "" } = {}) => {
     if (!contactModal) return;
+    lastModalTrigger = triggerEl || document.activeElement;
+    if (serviceSelect && service) {
+      serviceSelect.value = service;
+    }
+    if (packageGroup && packageInput) {
+      if (packageName) {
+        packageInput.value = packageName;
+        packageGroup.hidden = false;
+      } else {
+        packageInput.value = "";
+        packageGroup.hidden = true;
+      }
+    }
+    if (formStatus) {
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+    }
     contactModal.removeAttribute("hidden");
     document.body.style.overflow = "hidden";
-    setTimeout(() => fullNameInput?.focus(), 60);
+    requestAnimationFrame(() => {
+      (fullNameInput || closeContactBtn)?.focus();
+    });
   };
+
   const closeModal = () => {
     if (!contactModal) return;
     contactModal.setAttribute("hidden", "");
     document.body.style.overflow = "";
+    const trigger = lastModalTrigger;
+    lastModalTrigger = null;
+    if (trigger && trigger.isConnected && typeof trigger.focus === "function") {
+      trigger.focus();
+    }
   };
 
-  if (openContactBtn) openContactBtn.addEventListener("click", openModal);
+  if (openContactBtn) {
+    openContactBtn.addEventListener("click", () =>
+      openModal({ triggerEl: openContactBtn }),
+    );
+  }
   if (closeContactBtn) closeContactBtn.addEventListener("click", closeModal);
   if (contactBackdrop) contactBackdrop.addEventListener("click", closeModal);
+
+  // Đăng ký gói Hosting trực tiếp từ bảng giá -> giữ nguyên gói đã chọn
+  document
+    .querySelectorAll(".hosting-matrix tfoot a[href='#contact']")
+    .forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const cell = btn.closest("td");
+        const row = cell?.parentElement;
+        const table = btn.closest("table");
+        const panel = btn.closest(".pricing-panel");
+        const colIdx = row ? Array.from(row.children).indexOf(cell) : -1;
+        const headerTh =
+          colIdx > 0 && table
+            ? table.querySelector(`thead tr th:nth-child(${colIdx + 1})`)
+            : null;
+        const planTitle =
+          headerTh?.querySelector("h3")?.textContent.trim() || "";
+        const planPrice =
+          headerTh?.querySelector(".hm-price")?.textContent.replace(/\s+/g, "") ||
+          "";
+        const tabId = panel?.id?.replace(/^tab-/, "");
+        const groupName = tabId
+          ? document
+              .querySelector(`.tab-btn[data-tab="${tabId}"]`)
+              ?.textContent.trim() || ""
+          : "";
+        const pkgLabel = [
+          groupName ? `Hosting ${groupName}` : "Hosting",
+          planTitle,
+          planPrice ? `(${planPrice})` : "",
+        ]
+          .filter(Boolean)
+          .join(" — ");
+        openModal({
+          triggerEl: btn,
+          service: "hosting",
+          packageName: pkgLabel,
+        });
+      });
+    });
+
+  // Các nút mở modal dịch vụ cụ thể (Website, Mail Server, Tuyển dụng)
+  document.querySelectorAll(".js-open-service-modal").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openModal({
+        triggerEl: btn,
+        service: btn.dataset.service || "website",
+        packageName: btn.dataset.package || "",
+      });
+    });
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (
-      e.key === "Escape" &&
-      contactModal &&
-      !contactModal.hasAttribute("hidden")
-    ) {
+    if (!contactModal || contactModal.hasAttribute("hidden")) return;
+    if (e.key === "Escape") {
       closeModal();
+    } else if (e.key === "Tab") {
+      handleDialogFocusTrap(e, contactDialog || contactModal);
     }
   });
 
   const contactForm = document.getElementById("contact-form");
-  const formStatus = document.getElementById("form-status");
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("fullName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
+      const name = fullNameInput?.value.trim() || "";
+      const phone = phoneInput?.value.trim() || "";
       if (!name || !phone) {
         formStatus.textContent =
           "Vui lòng nhập đầy đủ Họ tên và Số điện thoại.";
         formStatus.className = "form-status is-error";
         return;
       }
-      formStatus.textContent = `Cảm ơn ${name}! Yêu cầu tư vấn tại Gia Lai đã được ghi nhận.`;
+      const chosenPkg = packageInput?.value.trim();
+      formStatus.textContent = chosenPkg
+        ? `Cảm ơn ${name}! Yêu cầu tư vấn (${chosenPkg}) tại Gia Lai đã được ghi nhận.`
+        : `Cảm ơn ${name}! Yêu cầu tư vấn tại Gia Lai đã được ghi nhận.`;
       formStatus.className = "form-status is-success";
       contactForm.reset();
+      if (packageGroup) packageGroup.hidden = true;
     });
   }
 
@@ -743,8 +1450,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const domainSearchEl = document.getElementById("domain-search");
   function fillDomainWithTld(tld, shouldScroll) {
     if (!domainInputEl || !tld) return;
-    const currentVal = domainInputEl.value.trim().split(".")[0] || "sotagialai";
+    let rawBase = domainInputEl.value.trim();
+    if (/^(https?:)?\/\//i.test(rawBase)) {
+      rawBase = rawBase.replace(/^(https?:)?\/\//i, "").split(/[/?#:]/)[0];
+    }
+    const currentVal = rawBase.split(".")[0] || "sotagialai";
     domainInputEl.value = `${currentVal}${tld}`;
+    clearDomainResult();
     if (shouldScroll && domainSearchEl) {
       domainSearchEl.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => domainInputEl.focus(), 350);
@@ -1121,6 +1833,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentIdx = 0;
     let playTimer = null;
+    let lastLbTrigger = null;
 
     const thumbButtons = lbItems.map((item, idx) => {
       const btn = document.createElement("button");
@@ -1161,7 +1874,8 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     };
 
-    const openLightbox = (idx) => {
+    const openLightbox = (idx, triggerEl = null) => {
+      lastLbTrigger = triggerEl || document.activeElement;
       showSlide(idx);
       lightbox.hidden = false;
       document.body.style.overflow = "hidden";
@@ -1176,15 +1890,20 @@ document.addEventListener("DOMContentLoaded", () => {
       lightbox.hidden = true;
       lightbox.classList.remove("is-zoomed");
       document.body.style.overflow = "";
+      const trigger = lastLbTrigger;
+      lastLbTrigger = null;
+      if (trigger && trigger.isConnected && typeof trigger.focus === "function") {
+        trigger.focus();
+      }
     };
 
     lbTriggers.forEach((trigger) => {
       const idx = Number(trigger.dataset.lbIndex || 0);
-      trigger.addEventListener("click", () => openLightbox(idx));
+      trigger.addEventListener("click", () => openLightbox(idx, trigger));
       trigger.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openLightbox(idx);
+          openLightbox(idx, trigger);
         }
       });
     });
@@ -1235,6 +1954,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowLeft") showSlide(currentIdx - 1);
       else if (e.key === "ArrowRight") showSlide(currentIdx + 1);
+      else if (e.key === "Tab") handleDialogFocusTrap(e, lightbox);
     });
   }
 });
